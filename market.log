@@ -1,0 +1,596 @@
+/home/zyr/anaconda3/envs/clipreid/lib/python3.9/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+/home/zyr/anaconda3/envs/clipreid/lib/python3.9/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+2025-09-25 20:15:37,014 transreid INFO: Saving model in the path :/data/zyr/OccludedReID/logs/vit_clipreid/market
+2025-09-25 20:15:37,014 transreid INFO: Namespace(config_file='configs/market.yml', opts=[], local_rank=0)
+2025-09-25 20:15:37,014 transreid INFO: Loaded configuration file configs/market.yml
+2025-09-25 20:15:37,015 transreid INFO: 
+MODEL:
+  PRETRAIN_CHOICE: 'imagenet'
+  METRIC_LOSS_TYPE: 'triplet'
+  IF_LABELSMOOTH: 'on'
+  IF_WITH_CENTER: 'no'
+  NAME: 'ViT-B-16'
+  STRIDE_SIZE: [16, 16]
+  ID_LOSS_WEIGHT : 0.25
+  TRIPLET_LOSS_WEIGHT : 1.0
+  I2T_LOSS_WEIGHT : 1.0
+  # SIE_CAMERA: True
+  # SIE_COE : 1.0
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+  PROB: 0.5 # random horizontal flip
+  RE_PROB: 0.5 # random erasing
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+
+DATALOADER:
+  SAMPLER: 'softmax_triplet'
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+
+SOLVER:
+  STAGE1:
+    IMS_PER_BATCH: 64
+    OPTIMIZER_NAME: "Adam"
+    BASE_LR: 0.00035
+    WARMUP_LR_INIT: 0.00001
+    LR_MIN: 1e-6
+    WARMUP_METHOD: 'linear'
+    WEIGHT_DECAY:  1e-4
+    WEIGHT_DECAY_BIAS: 1e-4
+    MAX_EPOCHS: 120
+    CHECKPOINT_PERIOD: 120
+    LOG_PERIOD: 50
+    WARMUP_EPOCHS: 5
+  
+  STAGE2:
+    IMS_PER_BATCH: 64
+    OPTIMIZER_NAME: "Adam"
+    BASE_LR: 0.000005
+    WARMUP_METHOD: 'linear'
+    WARMUP_ITERS: 10
+    WARMUP_FACTOR: 0.1
+    WEIGHT_DECAY:  0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+    LARGE_FC_LR: False
+    MAX_EPOCHS: 60
+    CHECKPOINT_PERIOD: 60
+    LOG_PERIOD: 50
+    EVAL_PERIOD: 10
+    BIAS_LR_FACTOR: 2
+    
+    STEPS: [30, 50]
+    GAMMA: 0.1
+  
+TEST:
+  EVAL: True
+  IMS_PER_BATCH: 64
+  RE_RANKING: False
+  WEIGHT: ''
+  NECK_FEAT: 'before'
+  FEAT_NORM: 'yes'
+
+DATASETS:
+  NAMES: ('market')
+  ROOT_DIR: ('/data/zyr/datasets/holistic')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market'
+
+#   NAMES: ('duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/duke'
+
+#   NAMES: ('occ_duke')
+#   ROOT_DIR: ('/data/zyr/datasets/occluded')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/occ_duke'
+
+#   NAMES: ('msmt17')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/msmt17'
+
+# CUDA_VISIBLE_DEVICES=3 python train_clipreid.py --config_file configs/person/vit_clipreid.yml
+
+2025-09-25 20:15:37,015 transreid INFO: Running with config:
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+  SAMPLER: softmax_triplet
+DATASETS:
+  NAMES: market
+  ROOT_DIR: /data/zyr/datasets/holistic
+INPUT:
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+  PROB: 0.5
+  RE_PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+MODEL:
+  ATT_DROP_RATE: 0.0
+  COS_LAYER: False
+  DEVICE: cuda
+  DEVICE_ID: 0
+  DIST_TRAIN: False
+  DROP_OUT: 0.0
+  DROP_PATH: 0.1
+  I2T_LOSS_WEIGHT: 1.0
+  ID_LOSS_TYPE: softmax
+  ID_LOSS_WEIGHT: 0.25
+  IF_LABELSMOOTH: on
+  IF_WITH_CENTER: no
+  LAST_STRIDE: 1
+  METRIC_LOSS_TYPE: triplet
+  NAME: ViT-B-16
+  NECK: bnneck
+  NO_MARGIN: False
+  PRETRAIN_CHOICE: imagenet
+  PRETRAIN_PATH: 
+  SIE_CAMERA: False
+  SIE_COE: 3.0
+  SIE_VIEW: False
+  STRIDE_SIZE: [16, 16]
+  TRANSFORMER_TYPE: None
+  TRIPLET_LOSS_WEIGHT: 1.0
+OUTPUT_DIR: /data/zyr/OccludedReID/logs/vit_clipreid/market
+SOLVER:
+  MARGIN: 0.3
+  SEED: 1234
+  STAGE1:
+    BASE_LR: 0.00035
+    CHECKPOINT_PERIOD: 120
+    COSINE_MARGIN: 0.5
+    COSINE_SCALE: 30
+    EVAL_PERIOD: 10
+    IMS_PER_BATCH: 64
+    LOG_PERIOD: 50
+    LR_MIN: 1e-06
+    MAX_EPOCHS: 120
+    MOMENTUM: 0.9
+    OPTIMIZER_NAME: Adam
+    WARMUP_EPOCHS: 5
+    WARMUP_FACTOR: 0.01
+    WARMUP_ITERS: 500
+    WARMUP_LR_INIT: 1e-05
+    WARMUP_METHOD: linear
+    WEIGHT_DECAY: 0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+  STAGE2:
+    BASE_LR: 5e-06
+    BIAS_LR_FACTOR: 2
+    CENTER_LOSS_WEIGHT: 0.0005
+    CENTER_LR: 0.5
+    CHECKPOINT_PERIOD: 60
+    COSINE_MARGIN: 0.5
+    COSINE_SCALE: 30
+    EVAL_PERIOD: 10
+    GAMMA: 0.1
+    IMS_PER_BATCH: 64
+    LARGE_FC_LR: False
+    LOG_PERIOD: 50
+    LR_MIN: 1.6e-05
+    MAX_EPOCHS: 60
+    MOMENTUM: 0.9
+    OPTIMIZER_NAME: Adam
+    STEPS: (30, 50)
+    WARMUP_EPOCHS: 5
+    WARMUP_FACTOR: 0.1
+    WARMUP_ITERS: 10
+    WARMUP_LR_INIT: 0.01
+    WARMUP_METHOD: linear
+    WEIGHT_DECAY: 0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+TEST:
+  DIST_MAT: dist_mat.npy
+  EVAL: True
+  FEAT_NORM: yes
+  IMS_PER_BATCH: 64
+  NECK_FEAT: before
+  RE_RANKING: False
+  WEIGHT: 
+=> Market1501 loaded
+Dataset statistics:
+  ----------------------------------------
+  subset   | # ids | # images | # cameras
+  ----------------------------------------
+  train    |   751 |    12936 |         6
+  query    |   750 |     3368 |         6
+  gallery  |   751 |    15913 |         6
+  ----------------------------------------
+Resized position embedding: %s to %s torch.Size([197, 768]) torch.Size([129, 768])
+Position embedding resize to height:16 width: 8
+using triplet loss with margin:0.3
+label smooth on, numclasses: 751
+2025-09-25 20:15:39,755 transreid.train INFO: start training
+/data/zyr/OccludedReID/processor/processor_clipreid_stage1.py:33: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = amp.GradScaler()
+2025-09-25 20:15:39,760 transreid.train INFO: model: build_transformer(
+  (classifier): Linear(in_features=768, out_features=751, bias=False)
+  (classifier_proj): Linear(in_features=512, out_features=751, bias=False)
+  (bottleneck): BatchNorm1d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (bottleneck_proj): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (image_encoder): VisionTransformer(
+    (conv1): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16), bias=False)
+    (ln_pre): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (transformer): Transformer(
+      (resblocks): Sequential(
+        (0): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (1): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (2): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (3): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (4): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (5): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (6): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (7): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (8): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (9): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (10): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (11): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ln_post): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+  )
+  (prompt_learner): PromptLearner()
+  (text_encoder): TextEncoder(
+    (transformer): Transformer(
+      (resblocks): Sequential(
+        (0): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (1): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (2): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (3): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (4): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (5): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (6): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (7): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (8): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (9): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (10): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (11): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ln_final): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+  )
+)
+/data/zyr/OccludedReID/processor/processor_clipreid_stage1.py:47: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(enabled=True):
+/data/zyr/OccludedReID/processor/processor_clipreid_stage1.py:75: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(enabled=True):
+2025-09-25 20:16:03,434 transreid.train INFO: Epoch[1] Iteration[50/203] Loss: 10.873, Base Lr: 7.80e-05
+2025-09-25 20:16:07,772 transreid.train INFO: Epoch[1] Iteration[100/203] Loss: 9.853, Base Lr: 7.80e-05
+2025-09-25 20:16:12,498 transreid.train INFO: Epoch[1] Iteration[150/203] Loss: 9.184, Base Lr: 7.80e-05
+2025-09-25 20:16:17,206 transreid.train INFO: Epoch[1] Iteration[200/203] Loss: 8.644, Base Lr: 7.80e-05
+2025-09-25 20:16:22,215 transreid.train INFO: Epoch[2] Iteration[50/203] Loss: 6.034, Base Lr: 1.46e-04
+2025-09-25 20:16:26,954 transreid.train INFO: Epoch[2] Iteration[100/203] Loss: 6.031, Base Lr: 1.46e-04
+2025-09-25 20:16:31,663 transreid.train INFO: Epoch[2] Iteration[150/203] Loss: 5.872, Base Lr: 1.46e-04
+2025-09-25 20:16:36,421 transreid.train INFO: Epoch[2] Iteration[200/203] Loss: 5.686, Base Lr: 1.46e-04
+2025-09-25 20:16:41,350 transreid.train INFO: Epoch[3] Iteration[50/203] Loss: 4.305, Base Lr: 2.14e-04
+2025-09-25 20:16:46,089 transreid.train INFO: Epoch[3] Iteration[100/203] Loss: 4.293, Base Lr: 2.14e-04
+2025-09-25 20:16:50,850 transreid.train INFO: Epoch[3] Iteration[150/203] Loss: 4.240, Base Lr: 2.14e-04
+2025-09-25 20:16:55,605 transreid.train INFO: Epoch[3] Iteration[200/203] Loss: 4.180, Base Lr: 2.14e-04
+2025-09-25 20:17:00,586 transreid.train INFO: Epoch[4] Iteration[50/203] Loss: 3.394, Base Lr: 2.82e-04
+2025-09-25 20:17:05,332 transreid.train INFO: Epoch[4] Iteration[100/203] Loss: 3.387, Base Lr: 2.82e-04
+2025-09-25 20:17:10,079 transreid.train INFO: Epoch[4] Iteration[150/203] Loss: 3.345, Base Lr: 2.82e-04
+2025-09-25 20:17:14,816 transreid.train INFO: Epoch[4] Iteration[200/203] Loss: 3.307, Base Lr: 2.82e-04
+2025-09-25 20:17:19,781 transreid.train INFO: Epoch[5] Iteration[50/203] Loss: 2.637, Base Lr: 3.49e-04
+2025-09-25 20:17:24,550 transreid.train INFO: Epoch[5] Iteration[100/203] Loss: 2.687, Base Lr: 3.49e-04
+2025-09-25 20:17:29,299 transreid.train INFO: Epoch[5] Iteration[150/203] Loss: 2.701, Base Lr: 3.49e-04
+2025-09-25 20:17:34,034 transreid.train INFO: Epoch[5] Iteration[200/203] Loss: 2.691, Base Lr: 3.49e-04
+2025-09-25 20:17:39,034 transreid.train INFO: Epoch[6] Iteration[50/203] Loss: 2.066, Base Lr: 3.48e-04
+2025-09-25 20:17:43,795 transreid.train INFO: Epoch[6] Iteration[100/203] Loss: 2.093, Base Lr: 3.48e-04
+2025-09-25 20:17:48,551 transreid.train INFO: Epoch[6] Iteration[150/203] Loss: 2.101, Base Lr: 3.48e-04
+2025-09-25 20:17:53,303 transreid.train INFO: Epoch[6] Iteration[200/203] Loss: 2.098, Base Lr: 3.48e-04
+2025-09-25 20:17:58,289 transreid.train INFO: Epoch[7] Iteration[50/203] Loss: 1.669, Base Lr: 3.47e-04
+2025-09-25 20:18:03,045 transreid.train INFO: Epoch[7] Iteration[100/203] Loss: 1.707, Base Lr: 3.47e-04
+2025-09-25 20:18:07,790 transreid.train INFO: Epoch[7] Iteration[150/203] Loss: 1.735, Base Lr: 3.47e-04
+2025-09-25 20:18:12,548 transreid.train INFO: Epoch[7] Iteration[200/203] Loss: 1.741, Base Lr: 3.47e-04
+2025-09-25 20:18:17,547 transreid.train INFO: Epoch[8] Iteration[50/203] Loss: 1.403, Base Lr: 3.46e-04
+2025-09-25 20:18:22,294 transreid.train INFO: Epoch[8] Iteration[100/203] Loss: 1.453, Base Lr: 3.46e-04
+2025-09-25 20:18:27,069 transreid.train INFO: Epoch[8] Iteration[150/203] Loss: 1.470, Base Lr: 3.46e-04
+2025-09-25 20:18:31,810 transreid.train INFO: Epoch[8] Iteration[200/203] Loss: 1.493, Base Lr: 3.46e-04
+2025-09-25 20:18:36,740 transreid.train INFO: Epoch[9] Iteration[50/203] Loss: 1.252, Base Lr: 3.45e-04
+2025-09-25 20:18:41,517 transreid.train INFO: Epoch[9] Iteration[100/203] Loss: 1.267, Base Lr: 3.45e-04
+2025-09-25 20:18:46,271 transreid.train INFO: Epoch[9] Iteration[150/203] Loss: 1.302, Base Lr: 3.45e-04
+2025-09-25 20:18:51,008 transreid.train INFO: Epoch[9] Iteration[200/203] Loss: 1.324, Base Lr: 3.45e-04
+2025-09-25 20:18:56,007 transreid.train INFO: Epoch[10] Iteration[50/203] Loss: 1.178, Base Lr: 3.44e-04
+2025-09-25 20:19:00,774 transreid.train INFO: Epoch[10] Iteration[100/203] Loss: 1.185, Base Lr: 3.44e-04
+2025-09-25 20:19:05,522 transreid.train INFO: Epoch[10] Iteration[150/203] Loss: 1.204, Base Lr: 3.44e-04
+2025-09-25 20:19:10,274 transreid.train INFO: Epoch[10] Iteration[200/203] Loss: 1.227, Base Lr: 3.44e-04
+2025-09-25 20:19:15,265 transreid.train INFO: Epoch[11] Iteration[50/203] Loss: 1.027, Base Lr: 3.43e-04
+2025-09-25 20:19:20,021 transreid.train INFO: Epoch[11] Iteration[100/203] Loss: 1.074, Base Lr: 3.43e-04
+2025-09-25 20:19:24,782 transreid.train INFO: Epoch[11] Iteration[150/203] Loss: 1.097, Base Lr: 3.43e-04
+2025-09-25 20:19:29,522 transreid.train INFO: Epoch[11] Iteration[200/203] Loss: 1.125, Base Lr: 3.43e-04
+2025-09-25 20:19:34,501 transreid.train INFO: Epoch[12] Iteration[50/203] Loss: 0.988, Base Lr: 3.41e-04
+2025-09-25 20:19:39,243 transreid.train INFO: Epoch[12] Iteration[100/203] Loss: 0.997, Base Lr: 3.41e-04
+2025-09-25 20:19:43,997 transreid.train INFO: Epoch[12] Iteration[150/203] Loss: 1.034, Base Lr: 3.41e-04
+2025-09-25 20:19:48,744 transreid.train INFO: Epoch[12] Iteration[200/203] Loss: 1.061, Base Lr: 3.41e-04
+2025-09-25 20:19:53,728 transreid.train INFO: Epoch[13] Iteration[50/203] Loss: 0.936, Base Lr: 3.40e-04
+2025-09-25 20:19:58,488 transreid.train INFO: Epoch[13] Iteration[100/203] Loss: 0.948, Base Lr: 3.40e-04
+2025-09-25 20:20:03,240 transreid.train INFO: Epoch[13] Iteration[150/203] Loss: 0.985, Base Lr: 3.40e-04
+2025-09-25 20:20:07,989 transreid.train INFO: Epoch[13] Iteration[200/203] Loss: 1.004, Base Lr: 3.40e-04
+2025-09-25 20:20:12,947 transreid.train INFO: Epoch[14] Iteration[50/203] Loss: 0.885, Base Lr: 3.38e-04
+2025-09-25 20:20:17,705 transreid.train INFO: Epoch[14] Iteration[100/203] Loss: 0.916, Base Lr: 3.38e-04
+2025-09-25 20:20:22,472 transreid.train INFO: Epoch[14] Iteration[150/203] Loss: 0.946, Base Lr: 3.38e-04
+2025-09-25 20:20:27,232 transreid.train INFO: Epoch[14] Iteration[200/203] Loss: 0.978, Base Lr: 3.38e-04
+2025-09-25 20:20:32,190 transreid.train INFO: Epoch[15] Iteration[50/203] Loss: 0.848, Base Lr: 3.37e-04
+2025-09-25 20:20:36,974 transreid.train INFO: Epoch[15] Iteration[100/203] Loss: 0.867, Base Lr: 3.37e-04
+2025-09-25 20:20:41,756 transreid.train INFO: Epoch[15] Iteration[150/203] Loss: 0.891, Base Lr: 3.37e-04
+2025-09-25 20:20:46,490 transreid.train INFO: Epoch[15] Iteration[200/203] Loss: 0.915, Base Lr: 3.37e-04
+2025-09-25 20:20:51,491 transreid.train INFO: Epoch[16] Iteration[50/203] Loss: 0.803, Base Lr: 3.35e-04
+2025-09-25 20:20:56,224 transreid.train INFO: Epoch[16] Iteration[100/203] Loss: 0.827, Base Lr: 3.35e-04
+2025-09-25 20:21:00,986 transreid.train INFO: Epoch[16] Iteration[150/203] Loss: 0.864, Base Lr: 3.35e-04
+2025-09-25 20:21:05,732 transreid.train INFO: Epoch[16] Iteration[200/203] Loss: 0.898, Base Lr: 3.35e-04
+2025-09-25 20:21:10,732 transreid.train INFO: Epoch[17] Iteration[50/203] Loss: 0.794, Base Lr: 3.33e-04
+2025-09-25 20:21:15,471 transreid.train INFO: Epoch[17] Iteration[100/203] Loss: 0.824, Base Lr: 3.33e-04
+2025-09-25 20:21:20,207 transreid.train INFO: Epoch[17] Iteration[150/203] Loss: 0.844, Base Lr: 3.33e-04
+2025-09-25 20:21:24,966 transreid.train INFO: Epoch[17] Iteration[200/203] Loss: 0.878, Base Lr: 3.33e-04
+2025-09-25 20:21:29,957 transreid.train INFO: Epoch[18] Iteration[50/203] Loss: 0.777, Base Lr: 3.31e-04
+2025-09-25 20:21:34,702 transreid.train INFO: Epoch[18] Iteration[100/203] Loss: 0.789, Base Lr: 3.31e-04
+2025-09-25 20:21:39,445 transreid.train INFO: Epoch[18] Iteration[150/203] Loss: 0.819, Base Lr: 3.31e-04

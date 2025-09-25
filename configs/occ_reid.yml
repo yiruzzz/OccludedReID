@@ -53,7 +53,7 @@ SOLVER:
     MAX_EPOCHS: 60
     CHECKPOINT_PERIOD: 60
     LOG_PERIOD: 50
-    EVAL_PERIOD: 60
+    EVAL_PERIOD: 10
     BIAS_LR_FACTOR: 2
     
     STEPS: [30, 50]
@@ -68,20 +68,20 @@ TEST:
   FEAT_NORM: 'yes'
 
 DATASETS:
-#   NAMES: ('market1501')
-#   ROOT_DIR: ('')
-# OUTPUT_DIR: ''
+  NAMES: ('market')
+  ROOT_DIR: ('/data/zyr/datasets/holistic')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market1501'
 
-#   NAMES: ('dukemtmc')
-#   ROOT_DIR: ('')
-# OUTPUT_DIR: ''
+#   NAMES: ('duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/duke'
 
 #   NAMES: ('occ_duke')
-#   ROOT_DIR: ('')
-# OUTPUT_DIR: ''
+#   ROOT_DIR: ('/data/zyr/datasets/occluded')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/occ_duke'
 
 #   NAMES: ('msmt17')
-#   ROOT_DIR: ('')
-# OUTPUT_DIR: ''
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/msmt17'
 
 # CUDA_VISIBLE_DEVICES=3 python train_clipreid.py --config_file configs/person/vit_clipreid.yml
