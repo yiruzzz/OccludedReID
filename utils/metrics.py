@@ -40,6 +40,7 @@ def eval_func(distmat, q_pids, g_pids, q_camids, g_camids, max_rank=50):
     #  0 2 1 3
     #  1 2 3 0
     matches = (g_pids[indices] == q_pids[:, np.newaxis]).astype(np.int32)
+    new_matches = []
     # compute cmc curve for each query
     all_cmc = []
     all_AP = []
@@ -57,6 +58,7 @@ def eval_func(distmat, q_pids, g_pids, q_camids, g_camids, max_rank=50):
         # compute cmc curve
         # binary vector, positions with value 1 are correct matches
         orig_cmc = matches[q_idx][keep]
+        new_matches.append(matches[q_idx][keep])
         if not np.any(orig_cmc):
             # this condition is true when query identity does not appear in gallery
             continue
@@ -84,7 +86,7 @@ def eval_func(distmat, q_pids, g_pids, q_camids, g_camids, max_rank=50):
     all_cmc = all_cmc.sum(0) / num_valid_q
     mAP = np.mean(all_AP)
 
-    return all_cmc, mAP, indices
+    return all_cmc, mAP, indices, new_matches
 
 
 class R1_mAP_eval():
@@ -129,15 +131,24 @@ class R1_mAP_eval():
         else:
             print('=> Computing DistMat with euclidean_distance')
             distmat = euclidean_distance(qf, gf)
-        cmc, mAP, indices = eval_func(distmat, q_pids, g_pids, q_camids, g_camids)
+        cmc, mAP, indices, matches = eval_func(distmat, q_pids, g_pids, q_camids, g_camids)
         if img_paths is not None:
-            # 存储各个query自己的和对应的前100个gallery路径
+            # 存储各个query自己的和对应的前150个gallery路径
             paths_dict = {}
             qf_paths = img_paths[:self.num_query]
             gf_paths = img_paths[self.num_query:]
             for q_idx in range(self.num_query):
                 order = indices[q_idx]
-                paths_dict[qf_paths[q_idx]] = [gf_paths[i] for i in order[:100]]
+                paths_dict[qf_paths[q_idx]] = [gf_paths[i] for i in order[:1000]]
+                # 判断是否所有的true match都在前1000中
+                # q_match = matches[q_idx]
+                # all_matchs = sum(q_match)
+                # matchs_100 = sum(q_match[:1000])
+                # if matchs_100 != all_matchs:
+                    # print(f'Warning: Not all the true matches of query {q_idx} are found in top 500, {matchs_100}/{all_matchs}, qf_path: {qf_paths[q_idx]}')
+                # else:
+                    # print(f'All the true matches of query {q_idx} are found in top 1000')
+
             # 保存到json文件
             save_path = os.path.join('./result_paths', 'result_paths.json')
             os.makedirs(os.path.dirname(save_path), exist_ok=True)

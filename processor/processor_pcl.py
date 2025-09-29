@@ -175,6 +175,7 @@ def do_inference(cfg,
             img_paths.extend(img_path)
 
     cmc, mAP, _, _, _, _, _ = evaluator.compute(img_paths=img_paths)
+    # cmc, mAP, _, _, _, _, _ = evaluator.compute()
     logger.info("Validation Results ")
     logger.info("mAP: {:.1%}".format(mAP))
     for r in [1, 5, 10]:
