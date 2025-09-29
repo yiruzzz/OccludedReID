@@ -70,15 +70,19 @@ TEST:
 DATASETS:
 #   NAMES: ('market')
 #   ROOT_DIR: ('/data/zyr/datasets/holistic')
-# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market1501'
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market'
+
+  NAMES: ('cuhk03')
+  ROOT_DIR: ('/data/zyr/datasets/holistic')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/cuhk03'
 
 #   NAMES: ('duke')
 #   ROOT_DIR: ('/data/zyr/datasets/holistic')
 # OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/duke'
 
-  NAMES: ('occ_duke')
-  ROOT_DIR: ('/data/zyr/datasets/occluded')
-OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/occ_duke'
+#   NAMES: ('occ_duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/occ_duke'
 
 #   NAMES: ('msmt17')
 #   ROOT_DIR: ('/data/zyr/datasets/holistic')

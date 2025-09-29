@@ -1,0 +1,899 @@
+2025-09-26 19:37:35,027 transreid INFO: Saving model in the path :/data/zyr/OccludedReID/logs/vit_clipreid/cuhk03
+2025-09-26 19:37:35,027 transreid INFO: Namespace(config_file='configs/cuhk03.yml', opts=[], local_rank=0)
+2025-09-26 19:37:35,027 transreid INFO: Loaded configuration file configs/cuhk03.yml
+2025-09-26 19:37:35,027 transreid INFO: 
+MODEL:
+  PRETRAIN_CHOICE: 'imagenet'
+  METRIC_LOSS_TYPE: 'triplet'
+  IF_LABELSMOOTH: 'on'
+  IF_WITH_CENTER: 'no'
+  NAME: 'ViT-B-16'
+  STRIDE_SIZE: [16, 16]
+  ID_LOSS_WEIGHT : 0.25
+  TRIPLET_LOSS_WEIGHT : 1.0
+  I2T_LOSS_WEIGHT : 1.0
+  # SIE_CAMERA: True
+  # SIE_COE : 1.0
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+  PROB: 0.5 # random horizontal flip
+  RE_PROB: 0.5 # random erasing
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+
+DATALOADER:
+  SAMPLER: 'softmax_triplet'
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+
+SOLVER:
+  STAGE1:
+    IMS_PER_BATCH: 64
+    OPTIMIZER_NAME: "Adam"
+    BASE_LR: 0.00035
+    WARMUP_LR_INIT: 0.00001
+    LR_MIN: 1e-6
+    WARMUP_METHOD: 'linear'
+    WEIGHT_DECAY:  1e-4
+    WEIGHT_DECAY_BIAS: 1e-4
+    MAX_EPOCHS: 120
+    CHECKPOINT_PERIOD: 120
+    LOG_PERIOD: 50
+    WARMUP_EPOCHS: 5
+  
+  STAGE2:
+    IMS_PER_BATCH: 64
+    OPTIMIZER_NAME: "Adam"
+    BASE_LR: 0.000005
+    WARMUP_METHOD: 'linear'
+    WARMUP_ITERS: 10
+    WARMUP_FACTOR: 0.1
+    WEIGHT_DECAY:  0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+    LARGE_FC_LR: False
+    MAX_EPOCHS: 60
+    CHECKPOINT_PERIOD: 60
+    LOG_PERIOD: 50
+    EVAL_PERIOD: 10
+    BIAS_LR_FACTOR: 2
+    
+    STEPS: [30, 50]
+    GAMMA: 0.1
+  
+TEST:
+  EVAL: True
+  IMS_PER_BATCH: 64
+  RE_RANKING: False
+  WEIGHT: ''
+  NECK_FEAT: 'before'
+  FEAT_NORM: 'yes'
+
+DATASETS:
+#   NAMES: ('market')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market'
+
+  NAMES: ('cuhk03')
+  ROOT_DIR: ('/data/zyr/datasets/holistic')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/cuhk03'
+
+#   NAMES: ('duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/duke'
+
+#   NAMES: ('occ_duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/occ_duke'
+
+#   NAMES: ('msmt17')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/msmt17'
+
+# CUDA_VISIBLE_DEVICES=3 python train_clipreid.py --config_file configs/person/vit_clipreid.yml
+
+2025-09-26 19:37:35,027 transreid INFO: Running with config:
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+  SAMPLER: softmax_triplet
+DATASETS:
+  NAMES: cuhk03
+  ROOT_DIR: /data/zyr/datasets/holistic
+INPUT:
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+  PROB: 0.5
+  RE_PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+MODEL:
+  ATT_DROP_RATE: 0.0
+  COS_LAYER: False
+  DEVICE: cuda
+  DEVICE_ID: 0
+  DIST_TRAIN: False
+  DROP_OUT: 0.0
+  DROP_PATH: 0.1
+  I2T_LOSS_WEIGHT: 1.0
+  ID_LOSS_TYPE: softmax
+  ID_LOSS_WEIGHT: 0.25
+  IF_LABELSMOOTH: on
+  IF_WITH_CENTER: no
+  LAST_STRIDE: 1
+  METRIC_LOSS_TYPE: triplet
+  NAME: ViT-B-16
+  NECK: bnneck
+  NO_MARGIN: False
+  PRETRAIN_CHOICE: imagenet
+  PRETRAIN_PATH: 
+  SIE_CAMERA: False
+  SIE_COE: 3.0
+  SIE_VIEW: False
+  STRIDE_SIZE: [16, 16]
+  TRANSFORMER_TYPE: None
+  TRIPLET_LOSS_WEIGHT: 1.0
+OUTPUT_DIR: /data/zyr/OccludedReID/logs/vit_clipreid/cuhk03
+SOLVER:
+  MARGIN: 0.3
+  SEED: 1234
+  STAGE1:
+    BASE_LR: 0.00035
+    CHECKPOINT_PERIOD: 120
+    COSINE_MARGIN: 0.5
+    COSINE_SCALE: 30
+    EVAL_PERIOD: 10
+    IMS_PER_BATCH: 64
+    LOG_PERIOD: 50
+    LR_MIN: 1e-06
+    MAX_EPOCHS: 120
+    MOMENTUM: 0.9
+    OPTIMIZER_NAME: Adam
+    WARMUP_EPOCHS: 5
+    WARMUP_FACTOR: 0.01
+    WARMUP_ITERS: 500
+    WARMUP_LR_INIT: 1e-05
+    WARMUP_METHOD: linear
+    WEIGHT_DECAY: 0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+  STAGE2:
+    BASE_LR: 5e-06
+    BIAS_LR_FACTOR: 2
+    CENTER_LOSS_WEIGHT: 0.0005
+    CENTER_LR: 0.5
+    CHECKPOINT_PERIOD: 60
+    COSINE_MARGIN: 0.5
+    COSINE_SCALE: 30
+    EVAL_PERIOD: 10
+    GAMMA: 0.1
+    IMS_PER_BATCH: 64
+    LARGE_FC_LR: False
+    LOG_PERIOD: 50
+    LR_MIN: 1.6e-05
+    MAX_EPOCHS: 60
+    MOMENTUM: 0.9
+    OPTIMIZER_NAME: Adam
+    STEPS: (30, 50)
+    WARMUP_EPOCHS: 5
+    WARMUP_FACTOR: 0.1
+    WARMUP_ITERS: 10
+    WARMUP_LR_INIT: 0.01
+    WARMUP_METHOD: linear
+    WEIGHT_DECAY: 0.0001
+    WEIGHT_DECAY_BIAS: 0.0001
+TEST:
+  DIST_MAT: dist_mat.npy
+  EVAL: True
+  FEAT_NORM: yes
+  IMS_PER_BATCH: 64
+  NECK_FEAT: before
+  RE_RANKING: False
+  WEIGHT: 
+2025-09-26 19:37:37,695 transreid.train INFO: start training
+2025-09-26 19:37:37,702 transreid.train INFO: model: build_transformer(
+  (classifier): Linear(in_features=768, out_features=767, bias=False)
+  (classifier_proj): Linear(in_features=512, out_features=767, bias=False)
+  (bottleneck): BatchNorm1d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (bottleneck_proj): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  (image_encoder): VisionTransformer(
+    (conv1): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16), bias=False)
+    (ln_pre): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (transformer): Transformer(
+      (resblocks): Sequential(
+        (0): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (1): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (2): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (3): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (4): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (5): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (6): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (7): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (8): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (9): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (10): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+        (11): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=768, out_features=768, bias=True)
+          )
+          (ln_1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=768, out_features=3072, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=3072, out_features=768, bias=True)
+          )
+          (ln_2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ln_post): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+  )
+  (prompt_learner): PromptLearner()
+  (text_encoder): TextEncoder(
+    (transformer): Transformer(
+      (resblocks): Sequential(
+        (0): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (1): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (2): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (3): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (4): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (5): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (6): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (7): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (8): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (9): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (10): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+        (11): ResidualAttentionBlock(
+          (attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+          )
+          (ln_1): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+          (mlp): Sequential(
+            (c_fc): Linear(in_features=512, out_features=2048, bias=True)
+            (gelu): QuickGELU()
+            (c_proj): Linear(in_features=2048, out_features=512, bias=True)
+          )
+          (ln_2): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ln_final): LayerNorm((512,), eps=1e-05, elementwise_affine=True)
+  )
+)
+2025-09-26 19:37:47,445 transreid.train INFO: Epoch[1] Iteration[50/116] Loss: 10.729, Base Lr: 7.80e-05
+2025-09-26 19:37:49,806 transreid.train INFO: Epoch[1] Iteration[100/116] Loss: 9.856, Base Lr: 7.80e-05
+2025-09-26 19:37:52,907 transreid.train INFO: Epoch[2] Iteration[50/116] Loss: 7.223, Base Lr: 1.46e-04
+2025-09-26 19:37:55,244 transreid.train INFO: Epoch[2] Iteration[100/116] Loss: 7.019, Base Lr: 1.46e-04
+2025-09-26 19:37:58,293 transreid.train INFO: Epoch[3] Iteration[50/116] Loss: 5.418, Base Lr: 2.14e-04
+2025-09-26 19:38:00,631 transreid.train INFO: Epoch[3] Iteration[100/116] Loss: 5.393, Base Lr: 2.14e-04
+2025-09-26 19:38:03,719 transreid.train INFO: Epoch[4] Iteration[50/116] Loss: 4.297, Base Lr: 2.82e-04
+2025-09-26 19:38:06,078 transreid.train INFO: Epoch[4] Iteration[100/116] Loss: 4.258, Base Lr: 2.82e-04
+2025-09-26 19:38:09,141 transreid.train INFO: Epoch[5] Iteration[50/116] Loss: 3.468, Base Lr: 3.49e-04
+2025-09-26 19:38:11,484 transreid.train INFO: Epoch[5] Iteration[100/116] Loss: 3.512, Base Lr: 3.49e-04
+2025-09-26 19:38:14,538 transreid.train INFO: Epoch[6] Iteration[50/116] Loss: 2.711, Base Lr: 3.48e-04
+2025-09-26 19:38:16,865 transreid.train INFO: Epoch[6] Iteration[100/116] Loss: 2.683, Base Lr: 3.48e-04
+2025-09-26 19:38:19,924 transreid.train INFO: Epoch[7] Iteration[50/116] Loss: 2.065, Base Lr: 3.47e-04
+2025-09-26 19:38:22,250 transreid.train INFO: Epoch[7] Iteration[100/116] Loss: 2.042, Base Lr: 3.47e-04
+2025-09-26 19:38:25,301 transreid.train INFO: Epoch[8] Iteration[50/116] Loss: 1.600, Base Lr: 3.46e-04
+2025-09-26 19:38:27,627 transreid.train INFO: Epoch[8] Iteration[100/116] Loss: 1.642, Base Lr: 3.46e-04
+2025-09-26 19:38:30,676 transreid.train INFO: Epoch[9] Iteration[50/116] Loss: 1.367, Base Lr: 3.45e-04
+2025-09-26 19:38:33,008 transreid.train INFO: Epoch[9] Iteration[100/116] Loss: 1.361, Base Lr: 3.45e-04
+2025-09-26 19:38:36,066 transreid.train INFO: Epoch[10] Iteration[50/116] Loss: 1.113, Base Lr: 3.44e-04
+2025-09-26 19:38:38,399 transreid.train INFO: Epoch[10] Iteration[100/116] Loss: 1.180, Base Lr: 3.44e-04
+2025-09-26 19:38:41,449 transreid.train INFO: Epoch[11] Iteration[50/116] Loss: 1.024, Base Lr: 3.43e-04
+2025-09-26 19:38:43,771 transreid.train INFO: Epoch[11] Iteration[100/116] Loss: 1.062, Base Lr: 3.43e-04
+2025-09-26 19:38:46,810 transreid.train INFO: Epoch[12] Iteration[50/116] Loss: 0.937, Base Lr: 3.41e-04
+2025-09-26 19:38:49,120 transreid.train INFO: Epoch[12] Iteration[100/116] Loss: 0.955, Base Lr: 3.41e-04
+2025-09-26 19:38:52,164 transreid.train INFO: Epoch[13] Iteration[50/116] Loss: 0.840, Base Lr: 3.40e-04
+2025-09-26 19:38:54,496 transreid.train INFO: Epoch[13] Iteration[100/116] Loss: 0.856, Base Lr: 3.40e-04
+2025-09-26 19:38:57,554 transreid.train INFO: Epoch[14] Iteration[50/116] Loss: 0.763, Base Lr: 3.38e-04
+2025-09-26 19:38:59,890 transreid.train INFO: Epoch[14] Iteration[100/116] Loss: 0.796, Base Lr: 3.38e-04
+2025-09-26 19:39:02,937 transreid.train INFO: Epoch[15] Iteration[50/116] Loss: 0.712, Base Lr: 3.37e-04
+2025-09-26 19:39:05,279 transreid.train INFO: Epoch[15] Iteration[100/116] Loss: 0.731, Base Lr: 3.37e-04
+2025-09-26 19:39:08,320 transreid.train INFO: Epoch[16] Iteration[50/116] Loss: 0.681, Base Lr: 3.35e-04
+2025-09-26 19:39:10,647 transreid.train INFO: Epoch[16] Iteration[100/116] Loss: 0.689, Base Lr: 3.35e-04
+2025-09-26 19:39:13,699 transreid.train INFO: Epoch[17] Iteration[50/116] Loss: 0.593, Base Lr: 3.33e-04
+2025-09-26 19:39:16,017 transreid.train INFO: Epoch[17] Iteration[100/116] Loss: 0.630, Base Lr: 3.33e-04
+2025-09-26 19:39:19,031 transreid.train INFO: Epoch[18] Iteration[50/116] Loss: 0.590, Base Lr: 3.31e-04
+2025-09-26 19:39:21,316 transreid.train INFO: Epoch[18] Iteration[100/116] Loss: 0.623, Base Lr: 3.31e-04
+2025-09-26 19:39:24,331 transreid.train INFO: Epoch[19] Iteration[50/116] Loss: 0.569, Base Lr: 3.29e-04
+2025-09-26 19:39:26,620 transreid.train INFO: Epoch[19] Iteration[100/116] Loss: 0.593, Base Lr: 3.29e-04
+2025-09-26 19:39:29,621 transreid.train INFO: Epoch[20] Iteration[50/116] Loss: 0.513, Base Lr: 3.27e-04
+2025-09-26 19:39:31,912 transreid.train INFO: Epoch[20] Iteration[100/116] Loss: 0.548, Base Lr: 3.27e-04
+2025-09-26 19:39:34,925 transreid.train INFO: Epoch[21] Iteration[50/116] Loss: 0.499, Base Lr: 3.24e-04
+2025-09-26 19:39:37,214 transreid.train INFO: Epoch[21] Iteration[100/116] Loss: 0.530, Base Lr: 3.24e-04
+2025-09-26 19:39:40,219 transreid.train INFO: Epoch[22] Iteration[50/116] Loss: 0.492, Base Lr: 3.22e-04
+2025-09-26 19:39:42,509 transreid.train INFO: Epoch[22] Iteration[100/116] Loss: 0.527, Base Lr: 3.22e-04
+2025-09-26 19:39:45,513 transreid.train INFO: Epoch[23] Iteration[50/116] Loss: 0.476, Base Lr: 3.19e-04
+2025-09-26 19:39:47,803 transreid.train INFO: Epoch[23] Iteration[100/116] Loss: 0.514, Base Lr: 3.19e-04
+2025-09-26 19:39:50,795 transreid.train INFO: Epoch[24] Iteration[50/116] Loss: 0.492, Base Lr: 3.17e-04
+2025-09-26 19:39:53,084 transreid.train INFO: Epoch[24] Iteration[100/116] Loss: 0.510, Base Lr: 3.17e-04
+2025-09-26 19:39:56,086 transreid.train INFO: Epoch[25] Iteration[50/116] Loss: 0.477, Base Lr: 3.14e-04
+2025-09-26 19:39:58,379 transreid.train INFO: Epoch[25] Iteration[100/116] Loss: 0.503, Base Lr: 3.14e-04
+2025-09-26 19:40:01,384 transreid.train INFO: Epoch[26] Iteration[50/116] Loss: 0.437, Base Lr: 3.11e-04
+2025-09-26 19:40:03,679 transreid.train INFO: Epoch[26] Iteration[100/116] Loss: 0.473, Base Lr: 3.11e-04
+2025-09-26 19:40:06,711 transreid.train INFO: Epoch[27] Iteration[50/116] Loss: 0.453, Base Lr: 3.08e-04
+2025-09-26 19:40:09,032 transreid.train INFO: Epoch[27] Iteration[100/116] Loss: 0.465, Base Lr: 3.08e-04
+2025-09-26 19:40:12,087 transreid.train INFO: Epoch[28] Iteration[50/116] Loss: 0.419, Base Lr: 3.05e-04
+2025-09-26 19:40:14,418 transreid.train INFO: Epoch[28] Iteration[100/116] Loss: 0.441, Base Lr: 3.05e-04
+2025-09-26 19:40:17,479 transreid.train INFO: Epoch[29] Iteration[50/116] Loss: 0.414, Base Lr: 3.02e-04
+2025-09-26 19:40:19,803 transreid.train INFO: Epoch[29] Iteration[100/116] Loss: 0.435, Base Lr: 3.02e-04
+2025-09-26 19:40:22,852 transreid.train INFO: Epoch[30] Iteration[50/116] Loss: 0.416, Base Lr: 2.99e-04
+2025-09-26 19:40:25,144 transreid.train INFO: Epoch[30] Iteration[100/116] Loss: 0.438, Base Lr: 2.99e-04
+2025-09-26 19:40:28,201 transreid.train INFO: Epoch[31] Iteration[50/116] Loss: 0.388, Base Lr: 2.96e-04
+2025-09-26 19:40:30,553 transreid.train INFO: Epoch[31] Iteration[100/116] Loss: 0.398, Base Lr: 2.96e-04
+2025-09-26 19:40:33,617 transreid.train INFO: Epoch[32] Iteration[50/116] Loss: 0.373, Base Lr: 2.92e-04
+2025-09-26 19:40:35,971 transreid.train INFO: Epoch[32] Iteration[100/116] Loss: 0.391, Base Lr: 2.92e-04
+2025-09-26 19:40:39,050 transreid.train INFO: Epoch[33] Iteration[50/116] Loss: 0.368, Base Lr: 2.89e-04
+2025-09-26 19:40:41,382 transreid.train INFO: Epoch[33] Iteration[100/116] Loss: 0.379, Base Lr: 2.89e-04
+2025-09-26 19:40:44,430 transreid.train INFO: Epoch[34] Iteration[50/116] Loss: 0.371, Base Lr: 2.85e-04
+2025-09-26 19:40:46,751 transreid.train INFO: Epoch[34] Iteration[100/116] Loss: 0.389, Base Lr: 2.85e-04
+2025-09-26 19:40:49,806 transreid.train INFO: Epoch[35] Iteration[50/116] Loss: 0.383, Base Lr: 2.82e-04
+2025-09-26 19:40:52,156 transreid.train INFO: Epoch[35] Iteration[100/116] Loss: 0.404, Base Lr: 2.82e-04
+2025-09-26 19:40:55,209 transreid.train INFO: Epoch[36] Iteration[50/116] Loss: 0.400, Base Lr: 2.78e-04
+2025-09-26 19:40:57,547 transreid.train INFO: Epoch[36] Iteration[100/116] Loss: 0.408, Base Lr: 2.78e-04
+2025-09-26 19:41:00,610 transreid.train INFO: Epoch[37] Iteration[50/116] Loss: 0.353, Base Lr: 2.74e-04
+2025-09-26 19:41:02,950 transreid.train INFO: Epoch[37] Iteration[100/116] Loss: 0.376, Base Lr: 2.74e-04
+2025-09-26 19:41:06,017 transreid.train INFO: Epoch[38] Iteration[50/116] Loss: 0.333, Base Lr: 2.71e-04
+2025-09-26 19:41:08,349 transreid.train INFO: Epoch[38] Iteration[100/116] Loss: 0.358, Base Lr: 2.71e-04
+2025-09-26 19:41:11,405 transreid.train INFO: Epoch[39] Iteration[50/116] Loss: 0.342, Base Lr: 2.67e-04
+2025-09-26 19:41:13,745 transreid.train INFO: Epoch[39] Iteration[100/116] Loss: 0.355, Base Lr: 2.67e-04
+2025-09-26 19:41:16,797 transreid.train INFO: Epoch[40] Iteration[50/116] Loss: 0.335, Base Lr: 2.63e-04
+2025-09-26 19:41:19,132 transreid.train INFO: Epoch[40] Iteration[100/116] Loss: 0.355, Base Lr: 2.63e-04
+2025-09-26 19:41:22,183 transreid.train INFO: Epoch[41] Iteration[50/116] Loss: 0.317, Base Lr: 2.59e-04
+2025-09-26 19:41:24,504 transreid.train INFO: Epoch[41] Iteration[100/116] Loss: 0.336, Base Lr: 2.59e-04
+2025-09-26 19:41:27,552 transreid.train INFO: Epoch[42] Iteration[50/116] Loss: 0.311, Base Lr: 2.55e-04
+2025-09-26 19:41:29,880 transreid.train INFO: Epoch[42] Iteration[100/116] Loss: 0.333, Base Lr: 2.55e-04
+2025-09-26 19:41:32,934 transreid.train INFO: Epoch[43] Iteration[50/116] Loss: 0.335, Base Lr: 2.51e-04
+2025-09-26 19:41:35,281 transreid.train INFO: Epoch[43] Iteration[100/116] Loss: 0.335, Base Lr: 2.51e-04
+2025-09-26 19:41:38,343 transreid.train INFO: Epoch[44] Iteration[50/116] Loss: 0.311, Base Lr: 2.46e-04
+2025-09-26 19:41:40,694 transreid.train INFO: Epoch[44] Iteration[100/116] Loss: 0.320, Base Lr: 2.46e-04
+2025-09-26 19:41:43,745 transreid.train INFO: Epoch[45] Iteration[50/116] Loss: 0.318, Base Lr: 2.42e-04
+2025-09-26 19:41:46,067 transreid.train INFO: Epoch[45] Iteration[100/116] Loss: 0.325, Base Lr: 2.42e-04
+2025-09-26 19:41:49,136 transreid.train INFO: Epoch[46] Iteration[50/116] Loss: 0.321, Base Lr: 2.38e-04
+2025-09-26 19:41:51,480 transreid.train INFO: Epoch[46] Iteration[100/116] Loss: 0.321, Base Lr: 2.38e-04
+2025-09-26 19:41:54,535 transreid.train INFO: Epoch[47] Iteration[50/116] Loss: 0.325, Base Lr: 2.34e-04
+2025-09-26 19:41:56,860 transreid.train INFO: Epoch[47] Iteration[100/116] Loss: 0.321, Base Lr: 2.34e-04
+2025-09-26 19:41:59,901 transreid.train INFO: Epoch[48] Iteration[50/116] Loss: 0.286, Base Lr: 2.29e-04
+2025-09-26 19:42:02,236 transreid.train INFO: Epoch[48] Iteration[100/116] Loss: 0.308, Base Lr: 2.29e-04
+2025-09-26 19:42:05,275 transreid.train INFO: Epoch[49] Iteration[50/116] Loss: 0.299, Base Lr: 2.25e-04
+2025-09-26 19:42:07,614 transreid.train INFO: Epoch[49] Iteration[100/116] Loss: 0.308, Base Lr: 2.25e-04
+2025-09-26 19:42:10,666 transreid.train INFO: Epoch[50] Iteration[50/116] Loss: 0.261, Base Lr: 2.21e-04
+2025-09-26 19:42:12,986 transreid.train INFO: Epoch[50] Iteration[100/116] Loss: 0.286, Base Lr: 2.21e-04
+2025-09-26 19:42:16,062 transreid.train INFO: Epoch[51] Iteration[50/116] Loss: 0.280, Base Lr: 2.16e-04
+2025-09-26 19:42:18,416 transreid.train INFO: Epoch[51] Iteration[100/116] Loss: 0.310, Base Lr: 2.16e-04
+2025-09-26 19:42:21,537 transreid.train INFO: Epoch[52] Iteration[50/116] Loss: 0.276, Base Lr: 2.12e-04
+2025-09-26 19:42:23,886 transreid.train INFO: Epoch[52] Iteration[100/116] Loss: 0.284, Base Lr: 2.12e-04
+2025-09-26 19:42:26,945 transreid.train INFO: Epoch[53] Iteration[50/116] Loss: 0.281, Base Lr: 2.07e-04
+2025-09-26 19:42:29,278 transreid.train INFO: Epoch[53] Iteration[100/116] Loss: 0.282, Base Lr: 2.07e-04
+2025-09-26 19:42:32,333 transreid.train INFO: Epoch[54] Iteration[50/116] Loss: 0.266, Base Lr: 2.03e-04
+2025-09-26 19:42:34,665 transreid.train INFO: Epoch[54] Iteration[100/116] Loss: 0.285, Base Lr: 2.03e-04
+2025-09-26 19:42:37,738 transreid.train INFO: Epoch[55] Iteration[50/116] Loss: 0.256, Base Lr: 1.98e-04
+2025-09-26 19:42:40,071 transreid.train INFO: Epoch[55] Iteration[100/116] Loss: 0.260, Base Lr: 1.98e-04
+2025-09-26 19:42:43,126 transreid.train INFO: Epoch[56] Iteration[50/116] Loss: 0.270, Base Lr: 1.94e-04
+2025-09-26 19:42:45,465 transreid.train INFO: Epoch[56] Iteration[100/116] Loss: 0.277, Base Lr: 1.94e-04
+2025-09-26 19:42:48,516 transreid.train INFO: Epoch[57] Iteration[50/116] Loss: 0.249, Base Lr: 1.89e-04
+2025-09-26 19:42:50,850 transreid.train INFO: Epoch[57] Iteration[100/116] Loss: 0.260, Base Lr: 1.89e-04
+2025-09-26 19:42:53,920 transreid.train INFO: Epoch[58] Iteration[50/116] Loss: 0.245, Base Lr: 1.85e-04
+2025-09-26 19:42:56,256 transreid.train INFO: Epoch[58] Iteration[100/116] Loss: 0.257, Base Lr: 1.85e-04
+2025-09-26 19:42:59,306 transreid.train INFO: Epoch[59] Iteration[50/116] Loss: 0.266, Base Lr: 1.80e-04
+2025-09-26 19:43:01,663 transreid.train INFO: Epoch[59] Iteration[100/116] Loss: 0.268, Base Lr: 1.80e-04
+2025-09-26 19:43:04,728 transreid.train INFO: Epoch[60] Iteration[50/116] Loss: 0.248, Base Lr: 1.76e-04
+2025-09-26 19:43:07,070 transreid.train INFO: Epoch[60] Iteration[100/116] Loss: 0.255, Base Lr: 1.76e-04
+2025-09-26 19:43:10,151 transreid.train INFO: Epoch[61] Iteration[50/116] Loss: 0.253, Base Lr: 1.71e-04
+2025-09-26 19:43:12,489 transreid.train INFO: Epoch[61] Iteration[100/116] Loss: 0.262, Base Lr: 1.71e-04
+2025-09-26 19:43:15,547 transreid.train INFO: Epoch[62] Iteration[50/116] Loss: 0.239, Base Lr: 1.66e-04
+2025-09-26 19:43:17,881 transreid.train INFO: Epoch[62] Iteration[100/116] Loss: 0.246, Base Lr: 1.66e-04
+2025-09-26 19:43:20,935 transreid.train INFO: Epoch[63] Iteration[50/116] Loss: 0.224, Base Lr: 1.62e-04
+2025-09-26 19:43:23,266 transreid.train INFO: Epoch[63] Iteration[100/116] Loss: 0.246, Base Lr: 1.62e-04
+2025-09-26 19:43:26,369 transreid.train INFO: Epoch[64] Iteration[50/116] Loss: 0.234, Base Lr: 1.57e-04
+2025-09-26 19:43:28,705 transreid.train INFO: Epoch[64] Iteration[100/116] Loss: 0.239, Base Lr: 1.57e-04
+2025-09-26 19:43:31,796 transreid.train INFO: Epoch[65] Iteration[50/116] Loss: 0.233, Base Lr: 1.53e-04
+2025-09-26 19:43:34,138 transreid.train INFO: Epoch[65] Iteration[100/116] Loss: 0.236, Base Lr: 1.53e-04
+2025-09-26 19:43:37,231 transreid.train INFO: Epoch[66] Iteration[50/116] Loss: 0.229, Base Lr: 1.48e-04
+2025-09-26 19:43:39,591 transreid.train INFO: Epoch[66] Iteration[100/116] Loss: 0.236, Base Lr: 1.48e-04
+2025-09-26 19:43:42,669 transreid.train INFO: Epoch[67] Iteration[50/116] Loss: 0.222, Base Lr: 1.44e-04
+2025-09-26 19:43:45,006 transreid.train INFO: Epoch[67] Iteration[100/116] Loss: 0.231, Base Lr: 1.44e-04
+2025-09-26 19:43:48,075 transreid.train INFO: Epoch[68] Iteration[50/116] Loss: 0.226, Base Lr: 1.39e-04
+2025-09-26 19:43:50,417 transreid.train INFO: Epoch[68] Iteration[100/116] Loss: 0.239, Base Lr: 1.39e-04
+2025-09-26 19:43:53,469 transreid.train INFO: Epoch[69] Iteration[50/116] Loss: 0.242, Base Lr: 1.35e-04
+2025-09-26 19:43:55,811 transreid.train INFO: Epoch[69] Iteration[100/116] Loss: 0.236, Base Lr: 1.35e-04
+2025-09-26 19:43:58,874 transreid.train INFO: Epoch[70] Iteration[50/116] Loss: 0.210, Base Lr: 1.30e-04
+2025-09-26 19:44:01,210 transreid.train INFO: Epoch[70] Iteration[100/116] Loss: 0.214, Base Lr: 1.30e-04
+2025-09-26 19:44:04,273 transreid.train INFO: Epoch[71] Iteration[50/116] Loss: 0.205, Base Lr: 1.26e-04
+2025-09-26 19:44:06,608 transreid.train INFO: Epoch[71] Iteration[100/116] Loss: 0.211, Base Lr: 1.26e-04
+2025-09-26 19:44:09,661 transreid.train INFO: Epoch[72] Iteration[50/116] Loss: 0.201, Base Lr: 1.22e-04
+2025-09-26 19:44:11,993 transreid.train INFO: Epoch[72] Iteration[100/116] Loss: 0.213, Base Lr: 1.22e-04
+2025-09-26 19:44:15,053 transreid.train INFO: Epoch[73] Iteration[50/116] Loss: 0.214, Base Lr: 1.17e-04
+2025-09-26 19:44:17,380 transreid.train INFO: Epoch[73] Iteration[100/116] Loss: 0.211, Base Lr: 1.17e-04
+2025-09-26 19:44:20,433 transreid.train INFO: Epoch[74] Iteration[50/116] Loss: 0.226, Base Lr: 1.13e-04
+2025-09-26 19:44:22,763 transreid.train INFO: Epoch[74] Iteration[100/116] Loss: 0.217, Base Lr: 1.13e-04
+2025-09-26 19:44:25,814 transreid.train INFO: Epoch[75] Iteration[50/116] Loss: 0.224, Base Lr: 1.09e-04
+2025-09-26 19:44:28,159 transreid.train INFO: Epoch[75] Iteration[100/116] Loss: 0.219, Base Lr: 1.09e-04
+2025-09-26 19:44:31,226 transreid.train INFO: Epoch[76] Iteration[50/116] Loss: 0.205, Base Lr: 1.05e-04
+2025-09-26 19:44:33,557 transreid.train INFO: Epoch[76] Iteration[100/116] Loss: 0.204, Base Lr: 1.05e-04
+2025-09-26 19:44:36,614 transreid.train INFO: Epoch[77] Iteration[50/116] Loss: 0.206, Base Lr: 1.00e-04
+2025-09-26 19:44:38,971 transreid.train INFO: Epoch[77] Iteration[100/116] Loss: 0.202, Base Lr: 1.00e-04
+2025-09-26 19:44:42,017 transreid.train INFO: Epoch[78] Iteration[50/116] Loss: 0.204, Base Lr: 9.63e-05
+2025-09-26 19:44:44,368 transreid.train INFO: Epoch[78] Iteration[100/116] Loss: 0.213, Base Lr: 9.63e-05
+2025-09-26 19:44:47,443 transreid.train INFO: Epoch[79] Iteration[50/116] Loss: 0.188, Base Lr: 9.22e-05
+2025-09-26 19:44:49,782 transreid.train INFO: Epoch[79] Iteration[100/116] Loss: 0.201, Base Lr: 9.22e-05
+2025-09-26 19:44:52,845 transreid.train INFO: Epoch[80] Iteration[50/116] Loss: 0.190, Base Lr: 8.83e-05
+2025-09-26 19:44:55,173 transreid.train INFO: Epoch[80] Iteration[100/116] Loss: 0.213, Base Lr: 8.83e-05
+2025-09-26 19:44:58,233 transreid.train INFO: Epoch[81] Iteration[50/116] Loss: 0.210, Base Lr: 8.43e-05
+2025-09-26 19:45:00,562 transreid.train INFO: Epoch[81] Iteration[100/116] Loss: 0.213, Base Lr: 8.43e-05
+2025-09-26 19:45:03,632 transreid.train INFO: Epoch[82] Iteration[50/116] Loss: 0.183, Base Lr: 8.05e-05
+2025-09-26 19:45:05,967 transreid.train INFO: Epoch[82] Iteration[100/116] Loss: 0.182, Base Lr: 8.05e-05
+2025-09-26 19:45:09,020 transreid.train INFO: Epoch[83] Iteration[50/116] Loss: 0.184, Base Lr: 7.67e-05
+2025-09-26 19:45:11,372 transreid.train INFO: Epoch[83] Iteration[100/116] Loss: 0.191, Base Lr: 7.67e-05
+2025-09-26 19:45:14,441 transreid.train INFO: Epoch[84] Iteration[50/116] Loss: 0.181, Base Lr: 7.29e-05
+2025-09-26 19:45:16,776 transreid.train INFO: Epoch[84] Iteration[100/116] Loss: 0.194, Base Lr: 7.29e-05
+2025-09-26 19:45:19,839 transreid.train INFO: Epoch[85] Iteration[50/116] Loss: 0.195, Base Lr: 6.93e-05
+2025-09-26 19:45:22,144 transreid.train INFO: Epoch[85] Iteration[100/116] Loss: 0.198, Base Lr: 6.93e-05
+2025-09-26 19:45:25,189 transreid.train INFO: Epoch[86] Iteration[50/116] Loss: 0.186, Base Lr: 6.57e-05
+2025-09-26 19:45:27,520 transreid.train INFO: Epoch[86] Iteration[100/116] Loss: 0.199, Base Lr: 6.57e-05
+2025-09-26 19:45:30,587 transreid.train INFO: Epoch[87] Iteration[50/116] Loss: 0.200, Base Lr: 6.22e-05
+2025-09-26 19:45:32,920 transreid.train INFO: Epoch[87] Iteration[100/116] Loss: 0.206, Base Lr: 6.22e-05
+2025-09-26 19:45:35,986 transreid.train INFO: Epoch[88] Iteration[50/116] Loss: 0.180, Base Lr: 5.87e-05
+2025-09-26 19:45:38,313 transreid.train INFO: Epoch[88] Iteration[100/116] Loss: 0.185, Base Lr: 5.87e-05
+2025-09-26 19:45:41,372 transreid.train INFO: Epoch[89] Iteration[50/116] Loss: 0.168, Base Lr: 5.54e-05
+2025-09-26 19:45:43,692 transreid.train INFO: Epoch[89] Iteration[100/116] Loss: 0.179, Base Lr: 5.54e-05
+2025-09-26 19:45:46,736 transreid.train INFO: Epoch[90] Iteration[50/116] Loss: 0.184, Base Lr: 5.21e-05
+2025-09-26 19:45:49,084 transreid.train INFO: Epoch[90] Iteration[100/116] Loss: 0.185, Base Lr: 5.21e-05
+2025-09-26 19:45:52,144 transreid.train INFO: Epoch[91] Iteration[50/116] Loss: 0.178, Base Lr: 4.89e-05
+2025-09-26 19:45:54,477 transreid.train INFO: Epoch[91] Iteration[100/116] Loss: 0.179, Base Lr: 4.89e-05
+2025-09-26 19:45:57,536 transreid.train INFO: Epoch[92] Iteration[50/116] Loss: 0.188, Base Lr: 4.58e-05
+2025-09-26 19:45:59,872 transreid.train INFO: Epoch[92] Iteration[100/116] Loss: 0.186, Base Lr: 4.58e-05
+2025-09-26 19:46:02,946 transreid.train INFO: Epoch[93] Iteration[50/116] Loss: 0.186, Base Lr: 4.28e-05
+2025-09-26 19:46:05,286 transreid.train INFO: Epoch[93] Iteration[100/116] Loss: 0.192, Base Lr: 4.28e-05
+2025-09-26 19:46:08,355 transreid.train INFO: Epoch[94] Iteration[50/116] Loss: 0.182, Base Lr: 3.99e-05
+2025-09-26 19:46:10,712 transreid.train INFO: Epoch[94] Iteration[100/116] Loss: 0.181, Base Lr: 3.99e-05
+2025-09-26 19:46:13,792 transreid.train INFO: Epoch[95] Iteration[50/116] Loss: 0.169, Base Lr: 3.71e-05
+2025-09-26 19:46:16,139 transreid.train INFO: Epoch[95] Iteration[100/116] Loss: 0.182, Base Lr: 3.71e-05
+2025-09-26 19:46:19,213 transreid.train INFO: Epoch[96] Iteration[50/116] Loss: 0.166, Base Lr: 3.43e-05
+2025-09-26 19:46:21,542 transreid.train INFO: Epoch[96] Iteration[100/116] Loss: 0.175, Base Lr: 3.43e-05
+2025-09-26 19:46:24,618 transreid.train INFO: Epoch[97] Iteration[50/116] Loss: 0.178, Base Lr: 3.17e-05
+2025-09-26 19:46:26,946 transreid.train INFO: Epoch[97] Iteration[100/116] Loss: 0.183, Base Lr: 3.17e-05
+2025-09-26 19:46:30,003 transreid.train INFO: Epoch[98] Iteration[50/116] Loss: 0.188, Base Lr: 2.92e-05
+2025-09-26 19:46:32,335 transreid.train INFO: Epoch[98] Iteration[100/116] Loss: 0.187, Base Lr: 2.92e-05
+2025-09-26 19:46:35,386 transreid.train INFO: Epoch[99] Iteration[50/116] Loss: 0.188, Base Lr: 2.67e-05
+2025-09-26 19:46:37,718 transreid.train INFO: Epoch[99] Iteration[100/116] Loss: 0.187, Base Lr: 2.67e-05
+2025-09-26 19:46:40,795 transreid.train INFO: Epoch[100] Iteration[50/116] Loss: 0.184, Base Lr: 2.44e-05
+2025-09-26 19:46:43,134 transreid.train INFO: Epoch[100] Iteration[100/116] Loss: 0.185, Base Lr: 2.44e-05
+2025-09-26 19:46:46,199 transreid.train INFO: Epoch[101] Iteration[50/116] Loss: 0.181, Base Lr: 2.21e-05
+2025-09-26 19:46:48,525 transreid.train INFO: Epoch[101] Iteration[100/116] Loss: 0.175, Base Lr: 2.21e-05
+2025-09-26 19:46:51,593 transreid.train INFO: Epoch[102] Iteration[50/116] Loss: 0.162, Base Lr: 2.00e-05
+2025-09-26 19:46:53,925 transreid.train INFO: Epoch[102] Iteration[100/116] Loss: 0.173, Base Lr: 2.00e-05
+2025-09-26 19:46:56,983 transreid.train INFO: Epoch[103] Iteration[50/116] Loss: 0.175, Base Lr: 1.80e-05
+2025-09-26 19:46:59,275 transreid.train INFO: Epoch[103] Iteration[100/116] Loss: 0.180, Base Lr: 1.80e-05
+2025-09-26 19:47:02,339 transreid.train INFO: Epoch[104] Iteration[50/116] Loss: 0.185, Base Lr: 1.61e-05
+2025-09-26 19:47:04,666 transreid.train INFO: Epoch[104] Iteration[100/116] Loss: 0.190, Base Lr: 1.61e-05
+2025-09-26 19:47:07,708 transreid.train INFO: Epoch[105] Iteration[50/116] Loss: 0.166, Base Lr: 1.43e-05
+2025-09-26 19:47:10,047 transreid.train INFO: Epoch[105] Iteration[100/116] Loss: 0.174, Base Lr: 1.43e-05
+2025-09-26 19:47:13,116 transreid.train INFO: Epoch[106] Iteration[50/116] Loss: 0.189, Base Lr: 1.26e-05
+2025-09-26 19:47:15,466 transreid.train INFO: Epoch[106] Iteration[100/116] Loss: 0.177, Base Lr: 1.26e-05
+2025-09-26 19:47:18,537 transreid.train INFO: Epoch[107] Iteration[50/116] Loss: 0.178, Base Lr: 1.10e-05
+2025-09-26 19:47:20,880 transreid.train INFO: Epoch[107] Iteration[100/116] Loss: 0.185, Base Lr: 1.10e-05
+2025-09-26 19:47:23,951 transreid.train INFO: Epoch[108] Iteration[50/116] Loss: 0.170, Base Lr: 9.54e-06
+2025-09-26 19:47:26,282 transreid.train INFO: Epoch[108] Iteration[100/116] Loss: 0.178, Base Lr: 9.54e-06
+2025-09-26 19:47:29,354 transreid.train INFO: Epoch[109] Iteration[50/116] Loss: 0.166, Base Lr: 8.19e-06
+2025-09-26 19:47:31,676 transreid.train INFO: Epoch[109] Iteration[100/116] Loss: 0.172, Base Lr: 8.19e-06
+2025-09-26 19:47:34,739 transreid.train INFO: Epoch[110] Iteration[50/116] Loss: 0.166, Base Lr: 6.95e-06
+2025-09-26 19:47:37,108 transreid.train INFO: Epoch[110] Iteration[100/116] Loss: 0.173, Base Lr: 6.95e-06
+2025-09-26 19:47:40,168 transreid.train INFO: Epoch[111] Iteration[50/116] Loss: 0.174, Base Lr: 5.82e-06
+2025-09-26 19:47:42,509 transreid.train INFO: Epoch[111] Iteration[100/116] Loss: 0.172, Base Lr: 5.82e-06
+2025-09-26 19:47:45,606 transreid.train INFO: Epoch[112] Iteration[50/116] Loss: 0.170, Base Lr: 4.81e-06
+2025-09-26 19:47:47,937 transreid.train INFO: Epoch[112] Iteration[100/116] Loss: 0.164, Base Lr: 4.81e-06
+2025-09-26 19:47:51,006 transreid.train INFO: Epoch[113] Iteration[50/116] Loss: 0.161, Base Lr: 3.92e-06
+2025-09-26 19:47:53,355 transreid.train INFO: Epoch[113] Iteration[100/116] Loss: 0.165, Base Lr: 3.92e-06
+2025-09-26 19:47:56,413 transreid.train INFO: Epoch[114] Iteration[50/116] Loss: 0.161, Base Lr: 3.15e-06
+2025-09-26 19:47:58,776 transreid.train INFO: Epoch[114] Iteration[100/116] Loss: 0.165, Base Lr: 3.15e-06
+2025-09-26 19:48:01,876 transreid.train INFO: Epoch[115] Iteration[50/116] Loss: 0.171, Base Lr: 2.49e-06
+2025-09-26 19:48:04,205 transreid.train INFO: Epoch[115] Iteration[100/116] Loss: 0.168, Base Lr: 2.49e-06
+2025-09-26 19:48:07,264 transreid.train INFO: Epoch[116] Iteration[50/116] Loss: 0.161, Base Lr: 1.96e-06
+2025-09-26 19:48:09,595 transreid.train INFO: Epoch[116] Iteration[100/116] Loss: 0.169, Base Lr: 1.96e-06
+2025-09-26 19:48:12,666 transreid.train INFO: Epoch[117] Iteration[50/116] Loss: 0.150, Base Lr: 1.54e-06
+2025-09-26 19:48:15,007 transreid.train INFO: Epoch[117] Iteration[100/116] Loss: 0.155, Base Lr: 1.54e-06
+2025-09-26 19:48:18,097 transreid.train INFO: Epoch[118] Iteration[50/116] Loss: 0.183, Base Lr: 1.24e-06
+2025-09-26 19:48:20,440 transreid.train INFO: Epoch[118] Iteration[100/116] Loss: 0.175, Base Lr: 1.24e-06
+2025-09-26 19:48:23,506 transreid.train INFO: Epoch[119] Iteration[50/116] Loss: 0.190, Base Lr: 1.06e-06
+2025-09-26 19:48:25,837 transreid.train INFO: Epoch[119] Iteration[100/116] Loss: 0.176, Base Lr: 1.06e-06
+2025-09-26 19:48:28,902 transreid.train INFO: Epoch[120] Iteration[50/116] Loss: 0.171, Base Lr: 1.00e-06
+2025-09-26 19:48:31,240 transreid.train INFO: Epoch[120] Iteration[100/116] Loss: 0.169, Base Lr: 1.00e-06
+2025-09-26 19:48:32,649 transreid.train INFO: Stage1 running time: 0:10:54.947782
+2025-09-26 19:48:32,656 transreid.train INFO: start training
+2025-09-26 19:48:41,790 transreid.train INFO: Epoch[1] Iteration[50/94] Loss: 11.605, Acc: 0.693, Base Lr: 9.50e-07
+2025-09-26 19:48:49,087 transreid.train INFO: Epoch 1 done. Time per batch: 0.175[s] Speed: 365.8[samples/s]
+2025-09-26 19:48:57,950 transreid.train INFO: Epoch[2] Iteration[50/94] Loss: 7.513, Acc: 0.820, Base Lr: 1.40e-06
+2025-09-26 19:49:05,282 transreid.train INFO: Epoch 2 done. Time per batch: 0.174[s] Speed: 367.5[samples/s]
+2025-09-26 19:49:14,177 transreid.train INFO: Epoch[3] Iteration[50/94] Loss: 6.475, Acc: 0.870, Base Lr: 1.85e-06
+2025-09-26 19:49:21,577 transreid.train INFO: Epoch 3 done. Time per batch: 0.175[s] Speed: 365.3[samples/s]
+2025-09-26 19:49:30,387 transreid.train INFO: Epoch[4] Iteration[50/94] Loss: 6.004, Acc: 0.898, Base Lr: 2.30e-06
+2025-09-26 19:49:37,667 transreid.train INFO: Epoch 4 done. Time per batch: 0.173[s] Speed: 369.9[samples/s]
+2025-09-26 19:49:46,502 transreid.train INFO: Epoch[5] Iteration[50/94] Loss: 5.687, Acc: 0.922, Base Lr: 2.75e-06
+2025-09-26 19:49:53,748 transreid.train INFO: Epoch 5 done. Time per batch: 0.173[s] Speed: 370.1[samples/s]
+2025-09-26 19:50:02,625 transreid.train INFO: Epoch[6] Iteration[50/94] Loss: 5.472, Acc: 0.928, Base Lr: 3.20e-06
+2025-09-26 19:50:09,892 transreid.train INFO: Epoch 6 done. Time per batch: 0.174[s] Speed: 368.7[samples/s]
+2025-09-26 19:50:18,775 transreid.train INFO: Epoch[7] Iteration[50/94] Loss: 5.361, Acc: 0.944, Base Lr: 3.65e-06
+2025-09-26 19:50:26,006 transreid.train INFO: Epoch 7 done. Time per batch: 0.173[s] Speed: 369.4[samples/s]
+2025-09-26 19:50:34,942 transreid.train INFO: Epoch[8] Iteration[50/94] Loss: 5.308, Acc: 0.952, Base Lr: 4.10e-06
+2025-09-26 19:50:42,321 transreid.train INFO: Epoch 8 done. Time per batch: 0.175[s] Speed: 364.8[samples/s]
+2025-09-26 19:50:51,442 transreid.train INFO: Epoch[9] Iteration[50/94] Loss: 5.137, Acc: 0.959, Base Lr: 4.55e-06
+2025-09-26 19:50:58,786 transreid.train INFO: Epoch 9 done. Time per batch: 0.177[s] Speed: 361.5[samples/s]
+2025-09-26 19:51:07,682 transreid.train INFO: Epoch[10] Iteration[50/94] Loss: 5.026, Acc: 0.968, Base Lr: 5.00e-06
+2025-09-26 19:51:15,128 transreid.train INFO: Epoch 10 done. Time per batch: 0.176[s] Speed: 364.2[samples/s]
+2025-09-26 19:51:28,528 transreid.train INFO: Validation Results - Epoch: 10
+2025-09-26 19:51:28,528 transreid.train INFO: mAP: 64.3%
+2025-09-26 19:51:28,529 transreid.train INFO: CMC curve, Rank-1  :67.5%
+2025-09-26 19:51:28,529 transreid.train INFO: CMC curve, Rank-5  :84.8%
+2025-09-26 19:51:28,529 transreid.train INFO: CMC curve, Rank-10 :90.6%
+2025-09-26 19:51:37,429 transreid.train INFO: Epoch[11] Iteration[50/94] Loss: 5.013, Acc: 0.963, Base Lr: 5.00e-06
+2025-09-26 19:51:44,747 transreid.train INFO: Epoch 11 done. Time per batch: 0.174[s] Speed: 367.0[samples/s]
+2025-09-26 19:51:53,648 transreid.train INFO: Epoch[12] Iteration[50/94] Loss: 4.913, Acc: 0.974, Base Lr: 5.00e-06
+2025-09-26 19:52:00,904 transreid.train INFO: Epoch 12 done. Time per batch: 0.174[s] Speed: 368.4[samples/s]
+2025-09-26 19:52:09,869 transreid.train INFO: Epoch[13] Iteration[50/94] Loss: 4.859, Acc: 0.977, Base Lr: 5.00e-06
+2025-09-26 19:52:17,245 transreid.train INFO: Epoch 13 done. Time per batch: 0.176[s] Speed: 364.2[samples/s]
+2025-09-26 19:52:26,112 transreid.train INFO: Epoch[14] Iteration[50/94] Loss: 4.786, Acc: 0.983, Base Lr: 5.00e-06
+2025-09-26 19:52:33,392 transreid.train INFO: Epoch 14 done. Time per batch: 0.174[s] Speed: 368.6[samples/s]
+2025-09-26 19:52:42,340 transreid.train INFO: Epoch[15] Iteration[50/94] Loss: 4.735, Acc: 0.982, Base Lr: 5.00e-06
+2025-09-26 19:52:49,787 transreid.train INFO: Epoch 15 done. Time per batch: 0.176[s] Speed: 363.0[samples/s]
+2025-09-26 19:52:58,768 transreid.train INFO: Epoch[16] Iteration[50/94] Loss: 4.721, Acc: 0.981, Base Lr: 5.00e-06
+2025-09-26 19:53:06,233 transreid.train INFO: Epoch 16 done. Time per batch: 0.177[s] Speed: 361.9[samples/s]
+2025-09-26 19:53:15,081 transreid.train INFO: Epoch[17] Iteration[50/94] Loss: 4.654, Acc: 0.985, Base Lr: 5.00e-06
+2025-09-26 19:53:22,349 transreid.train INFO: Epoch 17 done. Time per batch: 0.173[s] Speed: 369.3[samples/s]
+2025-09-26 19:53:31,266 transreid.train INFO: Epoch[18] Iteration[50/94] Loss: 4.617, Acc: 0.987, Base Lr: 5.00e-06
+2025-09-26 19:53:38,616 transreid.train INFO: Epoch 18 done. Time per batch: 0.175[s] Speed: 365.9[samples/s]
+2025-09-26 19:53:47,875 transreid.train INFO: Epoch[19] Iteration[50/94] Loss: 4.655, Acc: 0.989, Base Lr: 5.00e-06
+2025-09-26 19:53:55,250 transreid.train INFO: Epoch 19 done. Time per batch: 0.179[s] Speed: 357.8[samples/s]
+2025-09-26 19:54:04,086 transreid.train INFO: Epoch[20] Iteration[50/94] Loss: 4.578, Acc: 0.985, Base Lr: 5.00e-06
+2025-09-26 19:54:11,518 transreid.train INFO: Epoch 20 done. Time per batch: 0.175[s] Speed: 365.9[samples/s]
+2025-09-26 19:54:24,782 transreid.train INFO: Validation Results - Epoch: 20
+2025-09-26 19:54:24,783 transreid.train INFO: mAP: 73.1%
+2025-09-26 19:54:24,783 transreid.train INFO: CMC curve, Rank-1  :74.8%
+2025-09-26 19:54:24,783 transreid.train INFO: CMC curve, Rank-5  :89.7%
+2025-09-26 19:54:24,783 transreid.train INFO: CMC curve, Rank-10 :94.4%
+2025-09-26 19:54:33,777 transreid.train INFO: Epoch[21] Iteration[50/94] Loss: 4.560, Acc: 0.989, Base Lr: 5.00e-06
+2025-09-26 19:54:41,026 transreid.train INFO: Epoch 21 done. Time per batch: 0.174[s] Speed: 368.2[samples/s]
+2025-09-26 19:54:50,027 transreid.train INFO: Epoch[22] Iteration[50/94] Loss: 4.529, Acc: 0.990, Base Lr: 5.00e-06
+2025-09-26 19:54:57,414 transreid.train INFO: Epoch 22 done. Time per batch: 0.176[s] Speed: 363.2[samples/s]
+2025-09-26 19:55:06,328 transreid.train INFO: Epoch[23] Iteration[50/94] Loss: 4.526, Acc: 0.988, Base Lr: 5.00e-06
+2025-09-26 19:55:13,386 transreid.train INFO: Epoch 23 done. Time per batch: 0.174[s] Speed: 368.6[samples/s]
+2025-09-26 19:55:22,259 transreid.train INFO: Epoch[24] Iteration[50/94] Loss: 4.478, Acc: 0.992, Base Lr: 5.00e-06
+2025-09-26 19:55:29,565 transreid.train INFO: Epoch 24 done. Time per batch: 0.174[s] Speed: 367.9[samples/s]
+2025-09-26 19:55:38,384 transreid.train INFO: Epoch[25] Iteration[50/94] Loss: 4.446, Acc: 0.991, Base Lr: 5.00e-06
+2025-09-26 19:55:45,587 transreid.train INFO: Epoch 25 done. Time per batch: 0.172[s] Speed: 371.5[samples/s]
+2025-09-26 19:55:54,422 transreid.train INFO: Epoch[26] Iteration[50/94] Loss: 4.432, Acc: 0.994, Base Lr: 5.00e-06
+2025-09-26 19:56:01,863 transreid.train INFO: Epoch 26 done. Time per batch: 0.175[s] Speed: 365.7[samples/s]
+2025-09-26 19:56:10,793 transreid.train INFO: Epoch[27] Iteration[50/94] Loss: 4.407, Acc: 0.996, Base Lr: 5.00e-06
+2025-09-26 19:56:18,047 transreid.train INFO: Epoch 27 done. Time per batch: 0.174[s] Speed: 367.8[samples/s]
+2025-09-26 19:56:26,941 transreid.train INFO: Epoch[28] Iteration[50/94] Loss: 4.390, Acc: 0.993, Base Lr: 5.00e-06
+2025-09-26 19:56:34,210 transreid.train INFO: Epoch 28 done. Time per batch: 0.174[s] Speed: 368.2[samples/s]
+2025-09-26 19:56:43,113 transreid.train INFO: Epoch[29] Iteration[50/94] Loss: 4.377, Acc: 0.992, Base Lr: 5.00e-06
+2025-09-26 19:56:50,455 transreid.train INFO: Epoch 29 done. Time per batch: 0.175[s] Speed: 366.4[samples/s]
+2025-09-26 19:56:59,379 transreid.train INFO: Epoch[30] Iteration[50/94] Loss: 4.355, Acc: 0.993, Base Lr: 5.00e-07
+2025-09-26 19:57:06,613 transreid.train INFO: Epoch 30 done. Time per batch: 0.174[s] Speed: 368.4[samples/s]
+2025-09-26 19:57:19,925 transreid.train INFO: Validation Results - Epoch: 30
+2025-09-26 19:57:19,926 transreid.train INFO: mAP: 77.3%
+2025-09-26 19:57:19,926 transreid.train INFO: CMC curve, Rank-1  :78.6%
+2025-09-26 19:57:19,926 transreid.train INFO: CMC curve, Rank-5  :91.7%
+2025-09-26 19:57:19,926 transreid.train INFO: CMC curve, Rank-10 :95.7%
+2025-09-26 19:57:28,790 transreid.train INFO: Epoch[31] Iteration[50/94] Loss: 4.344, Acc: 0.995, Base Lr: 5.00e-07
+2025-09-26 19:57:36,115 transreid.train INFO: Epoch 31 done. Time per batch: 0.173[s] Speed: 369.5[samples/s]
+2025-09-26 19:57:45,071 transreid.train INFO: Epoch[32] Iteration[50/94] Loss: 4.327, Acc: 0.997, Base Lr: 5.00e-07
+2025-09-26 19:57:52,383 transreid.train INFO: Epoch 32 done. Time per batch: 0.175[s] Speed: 365.9[samples/s]
+2025-09-26 19:58:01,196 transreid.train INFO: Epoch[33] Iteration[50/94] Loss: 4.335, Acc: 0.997, Base Lr: 5.00e-07
+2025-09-26 19:58:08,654 transreid.train INFO: Epoch 33 done. Time per batch: 0.175[s] Speed: 365.8[samples/s]
+2025-09-26 19:58:17,475 transreid.train INFO: Epoch[34] Iteration[50/94] Loss: 4.324, Acc: 0.995, Base Lr: 5.00e-07
+2025-09-26 19:58:24,806 transreid.train INFO: Epoch 34 done. Time per batch: 0.174[s] Speed: 368.5[samples/s]
+2025-09-26 19:58:33,599 transreid.train INFO: Epoch[35] Iteration[50/94] Loss: 4.329, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 19:58:40,830 transreid.train INFO: Epoch 35 done. Time per batch: 0.172[s] Speed: 371.5[samples/s]
+2025-09-26 19:58:49,792 transreid.train INFO: Epoch[36] Iteration[50/94] Loss: 4.316, Acc: 0.997, Base Lr: 5.00e-07
+2025-09-26 19:58:57,112 transreid.train INFO: Epoch 36 done. Time per batch: 0.175[s] Speed: 365.6[samples/s]
+2025-09-26 19:59:05,957 transreid.train INFO: Epoch[37] Iteration[50/94] Loss: 4.321, Acc: 0.995, Base Lr: 5.00e-07
+2025-09-26 19:59:13,142 transreid.train INFO: Epoch 37 done. Time per batch: 0.172[s] Speed: 371.3[samples/s]
+2025-09-26 19:59:21,895 transreid.train INFO: Epoch[38] Iteration[50/94] Loss: 4.294, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 19:59:29,194 transreid.train INFO: Epoch 38 done. Time per batch: 0.173[s] Speed: 370.8[samples/s]
+2025-09-26 19:59:38,065 transreid.train INFO: Epoch[39] Iteration[50/94] Loss: 4.323, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 19:59:45,410 transreid.train INFO: Epoch 39 done. Time per batch: 0.174[s] Speed: 367.0[samples/s]
+2025-09-26 19:59:54,398 transreid.train INFO: Epoch[40] Iteration[50/94] Loss: 4.296, Acc: 0.998, Base Lr: 5.00e-07
+2025-09-26 20:00:01,791 transreid.train INFO: Epoch 40 done. Time per batch: 0.176[s] Speed: 363.4[samples/s]
+2025-09-26 20:00:15,056 transreid.train INFO: Validation Results - Epoch: 40
+2025-09-26 20:00:15,056 transreid.train INFO: mAP: 78.7%
+2025-09-26 20:00:15,056 transreid.train INFO: CMC curve, Rank-1  :79.7%
+2025-09-26 20:00:15,056 transreid.train INFO: CMC curve, Rank-5  :92.6%
+2025-09-26 20:00:15,056 transreid.train INFO: CMC curve, Rank-10 :95.9%
+2025-09-26 20:00:24,061 transreid.train INFO: Epoch[41] Iteration[50/94] Loss: 4.319, Acc: 0.997, Base Lr: 5.00e-07
+2025-09-26 20:00:31,432 transreid.train INFO: Epoch 41 done. Time per batch: 0.175[s] Speed: 365.3[samples/s]
+2025-09-26 20:00:40,382 transreid.train INFO: Epoch[42] Iteration[50/94] Loss: 4.300, Acc: 0.998, Base Lr: 5.00e-07
+2025-09-26 20:00:48,058 transreid.train INFO: Epoch 42 done. Time per batch: 0.179[s] Speed: 358.0[samples/s]
+2025-09-26 20:00:56,967 transreid.train INFO: Epoch[43] Iteration[50/94] Loss: 4.310, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 20:01:04,328 transreid.train INFO: Epoch 43 done. Time per batch: 0.175[s] Speed: 365.8[samples/s]
+2025-09-26 20:01:13,110 transreid.train INFO: Epoch[44] Iteration[50/94] Loss: 4.297, Acc: 0.995, Base Lr: 5.00e-07
+2025-09-26 20:01:20,507 transreid.train INFO: Epoch 44 done. Time per batch: 0.174[s] Speed: 367.9[samples/s]
+2025-09-26 20:01:29,408 transreid.train INFO: Epoch[45] Iteration[50/94] Loss: 4.294, Acc: 0.994, Base Lr: 5.00e-07
+2025-09-26 20:01:36,762 transreid.train INFO: Epoch 45 done. Time per batch: 0.175[s] Speed: 366.2[samples/s]
+2025-09-26 20:01:45,640 transreid.train INFO: Epoch[46] Iteration[50/94] Loss: 4.305, Acc: 0.997, Base Lr: 5.00e-07
+2025-09-26 20:01:53,033 transreid.train INFO: Epoch 46 done. Time per batch: 0.175[s] Speed: 365.8[samples/s]
+2025-09-26 20:02:01,974 transreid.train INFO: Epoch[47] Iteration[50/94] Loss: 4.288, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 20:02:09,414 transreid.train INFO: Epoch 47 done. Time per batch: 0.176[s] Speed: 363.3[samples/s]
+2025-09-26 20:02:18,355 transreid.train INFO: Epoch[48] Iteration[50/94] Loss: 4.292, Acc: 0.996, Base Lr: 5.00e-07
+2025-09-26 20:02:25,801 transreid.train INFO: Epoch 48 done. Time per batch: 0.176[s] Speed: 363.2[samples/s]
+2025-09-26 20:02:34,740 transreid.train INFO: Epoch[49] Iteration[50/94] Loss: 4.254, Acc: 0.998, Base Lr: 5.00e-07
+2025-09-26 20:02:42,127 transreid.train INFO: Epoch 49 done. Time per batch: 0.176[s] Speed: 364.6[samples/s]
+2025-09-26 20:02:51,079 transreid.train INFO: Epoch[50] Iteration[50/94] Loss: 4.293, Acc: 0.995, Base Lr: 5.00e-08
+2025-09-26 20:02:58,526 transreid.train INFO: Epoch 50 done. Time per batch: 0.176[s] Speed: 362.9[samples/s]
+2025-09-26 20:03:11,808 transreid.train INFO: Validation Results - Epoch: 50
+2025-09-26 20:03:11,808 transreid.train INFO: mAP: 79.0%
+2025-09-26 20:03:11,808 transreid.train INFO: CMC curve, Rank-1  :80.1%
+2025-09-26 20:03:11,808 transreid.train INFO: CMC curve, Rank-5  :92.6%
+2025-09-26 20:03:11,809 transreid.train INFO: CMC curve, Rank-10 :95.9%
+2025-09-26 20:03:20,808 transreid.train INFO: Epoch[51] Iteration[50/94] Loss: 4.275, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:03:28,000 transreid.train INFO: Epoch 51 done. Time per batch: 0.173[s] Speed: 369.4[samples/s]
+2025-09-26 20:03:36,893 transreid.train INFO: Epoch[52] Iteration[50/94] Loss: 4.281, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:03:44,193 transreid.train INFO: Epoch 52 done. Time per batch: 0.174[s] Speed: 367.6[samples/s]
+2025-09-26 20:03:53,184 transreid.train INFO: Epoch[53] Iteration[50/94] Loss: 4.282, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:04:00,529 transreid.train INFO: Epoch 53 done. Time per batch: 0.176[s] Speed: 364.3[samples/s]
+2025-09-26 20:04:09,661 transreid.train INFO: Epoch[54] Iteration[50/94] Loss: 4.278, Acc: 0.998, Base Lr: 5.00e-08
+2025-09-26 20:04:16,968 transreid.train INFO: Epoch 54 done. Time per batch: 0.177[s] Speed: 362.1[samples/s]
+2025-09-26 20:04:25,824 transreid.train INFO: Epoch[55] Iteration[50/94] Loss: 4.268, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:04:33,079 transreid.train INFO: Epoch 55 done. Time per batch: 0.173[s] Speed: 369.4[samples/s]
+2025-09-26 20:04:42,091 transreid.train INFO: Epoch[56] Iteration[50/94] Loss: 4.285, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:04:49,321 transreid.train INFO: Epoch 56 done. Time per batch: 0.175[s] Speed: 366.4[samples/s]
+2025-09-26 20:04:58,233 transreid.train INFO: Epoch[57] Iteration[50/94] Loss: 4.264, Acc: 0.997, Base Lr: 5.00e-08
+2025-09-26 20:05:05,563 transreid.train INFO: Epoch 57 done. Time per batch: 0.175[s] Speed: 366.5[samples/s]
+2025-09-26 20:05:14,458 transreid.train INFO: Epoch[58] Iteration[50/94] Loss: 4.268, Acc: 0.996, Base Lr: 5.00e-08
+2025-09-26 20:05:21,709 transreid.train INFO: Epoch 58 done. Time per batch: 0.174[s] Speed: 368.6[samples/s]
+2025-09-26 20:05:30,571 transreid.train INFO: Epoch[59] Iteration[50/94] Loss: 4.296, Acc: 0.995, Base Lr: 5.00e-08
+2025-09-26 20:05:37,902 transreid.train INFO: Epoch 59 done. Time per batch: 0.174[s] Speed: 367.6[samples/s]
+2025-09-26 20:05:46,686 transreid.train INFO: Epoch[60] Iteration[50/94] Loss: 4.265, Acc: 0.998, Base Lr: 5.00e-08
+2025-09-26 20:05:53,966 transreid.train INFO: Epoch 60 done. Time per batch: 0.173[s] Speed: 370.5[samples/s]
+2025-09-26 20:06:07,973 transreid.train INFO: Validation Results - Epoch: 60
+2025-09-26 20:06:07,973 transreid.train INFO: mAP: 79.2%
+2025-09-26 20:06:07,973 transreid.train INFO: CMC curve, Rank-1  :80.7%
+2025-09-26 20:06:07,973 transreid.train INFO: CMC curve, Rank-5  :93.0%
+2025-09-26 20:06:07,973 transreid.train INFO: CMC curve, Rank-10 :96.1%
+2025-09-26 20:06:08,053 transreid.train INFO: Total running time: 0:17:35.394594

@@ -1,0 +1,602 @@
+2025-09-28 09:24:29,110 PCL INFO: Saving model in the path :/data/zyr/OccludedReID/logs/vit_pcl/duke
+2025-09-28 09:24:29,110 PCL INFO: Namespace(config_file='configs/pcl/duke.yml', opts=[], local_rank=0)
+2025-09-28 09:24:29,110 PCL INFO: Loaded configuration file configs/pcl/duke.yml
+2025-09-28 09:24:29,110 PCL INFO: 
+MODEL:
+  NAME: 'ViT-B-16'
+  STRIDE_SIZE: [16, 16]
+  MEMORY_MOMENTUM: 0.2
+  ID_LOSS_WEIGHT: 0.25
+  PCL_LOSS_WEIGHT: 1.0
+  # SIE_CAMERA: True
+  # SIE_COE : 1.0
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+  PROB: 0.5 # random horizontal flip
+  RE_PROB: 0.5 # random erasing
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+ 
+DATALOADER:
+  NUM_INSTANCE: 8
+  NUM_WORKERS: 8
+
+SOLVER:
+  IMS_PER_BATCH: 64
+  OPTIMIZER_NAME: "SGD"
+  BASE_LR: 3.5e-4
+  WARMUP_METHOD: 'linear'
+  WARMUP_ITERS: 10
+  WARMUP_FACTOR: 0.1
+  WEIGHT_DECAY: 5.0e-4
+  MAX_EPOCHS: 60
+  CHECKPOINT_PERIOD: 60
+  LOG_PERIOD: 50
+  EVAL_PERIOD: 10
+  ITERS: 200
+  
+  STEPS: [30, 50]
+  GAMMA: 0.1
+  
+TEST:
+  EVAL: True
+  IMS_PER_BATCH: 64
+  RE_RANKING: False
+
+DATASETS:
+#   NAMES: ('market')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/market'
+
+  NAMES: ('duke')
+  ROOT_DIR: ('/data/zyr/datasets/holistic')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/duke'
+
+#   NAMES: ('occ_duke')
+#   ROOT_DIR: ('/data/zyr/datasets/occluded')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/occ_duke'
+
+#   NAMES: ('msmt17')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/msmt17'
+
+# CUDA_VISIBLE_DEVICES=3 python train_pcl.py --config_file configs/person/vit_pcl.yml
+2025-09-28 09:24:29,111 PCL INFO: Running with config:
+DATALOADER:
+  NUM_INSTANCE: 8
+  NUM_WORKERS: 8
+  SAMPLER: softmax
+DATASETS:
+  ATTR_NUM: 30
+  ATTR_PATH: 
+  NAMES: duke
+  ROOT_DIR: /data/zyr/datasets/holistic
+INPUT:
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+  PROB: 0.5
+  RE_PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+MODEL:
+  ATT_DROP_RATE: 0.0
+  COS_LAYER: False
+  DEVICE: cuda
+  DEVICE_ID: 0
+  DIST_TRAIN: False
+  DROP_OUT: 0.0
+  DROP_PATH: 0.1
+  I2T_LOSS_WEIGHT: 1.0
+  ID_LOSS_TYPE: softmax
+  ID_LOSS_WEIGHT: 0.25
+  IF_LABELSMOOTH: on
+  IF_WITH_CENTER: no
+  LAST_STRIDE: 1
+  MEMORY_MOMENTUM: 0.2
+  METRIC_LOSS_TYPE: triplet
+  NAME: ViT-B-16
+  NECK: bnneck
+  NO_MARGIN: False
+  PCL_LOSS_WEIGHT: 1.0
+  PRETRAIN_CHOICE: imagenet
+  PRETRAIN_PATH: 
+  SIE_CAMERA: False
+  SIE_COE: 3.0
+  SIE_VIEW: False
+  STRIDE_SIZE: [16, 16]
+  TRANSFORMER_TYPE: None
+  TRIPLET_LOSS_WEIGHT: 1.0
+OUTPUT_DIR: /data/zyr/OccludedReID/logs/vit_pcl/duke
+SOLVER:
+  BASE_LR: 0.00035
+  BIAS_LR_FACTOR: 1
+  CENTER_LOSS_WEIGHT: 0.0005
+  CENTER_LR: 0.5
+  CHECKPOINT_PERIOD: 60
+  COSINE_MARGIN: 0.5
+  COSINE_SCALE: 30
+  EVAL_PERIOD: 10
+  GAMMA: 0.1
+  IMS_PER_BATCH: 64
+  ITERS: 200
+  LARGE_FC_LR: False
+  LOG_PERIOD: 50
+  LR_MIN: 1.6e-05
+  MARGIN: 0.3
+  MAX_EPOCHS: 60
+  MOMENTUM: 0.9
+  OPTIMIZER_NAME: SGD
+  SEED: 1234
+  STEPS: (30, 50)
+  WARMUP_EPOCHS: 5
+  WARMUP_FACTOR: 0.1
+  WARMUP_ITERS: 10
+  WARMUP_LR_INIT: 0.01
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0005
+  WEIGHT_DECAY_BIAS: 0.0005
+TEST:
+  DIST_MAT: dist_mat.npy
+  EVAL: True
+  FEAT_NORM: False
+  IMS_PER_BATCH: 64
+  NECK_FEAT: after
+  RE_RANKING: False
+  WEIGHT: 
+2025-09-28 09:24:31,595 PCL INFO: start training
+2025-09-28 09:24:31,598 PCL INFO: smoothed cross entropy loss on 702 classes.
+2025-09-28 09:25:02,709 PCL INFO: Memory has 702 classes.
+2025-09-28 09:25:05,210 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:25:27,886 PCL INFO: Epoch[1] Iteration[50/200] Loss: 7.048, Base Lr: 3.50e-05
+2025-09-28 09:25:49,992 PCL INFO: Epoch[1] Iteration[100/200] Loss: 6.971, Base Lr: 3.50e-05
+2025-09-28 09:26:12,275 PCL INFO: Epoch[1] Iteration[150/200] Loss: 6.806, Base Lr: 3.50e-05
+2025-09-28 09:26:34,397 PCL INFO: Epoch[1] Iteration[200/200] Loss: 6.568, Base Lr: 3.50e-05
+2025-09-28 09:26:34,398 PCL INFO: Epoch 1 done.
+2025-09-28 09:27:04,971 PCL INFO: Memory has 702 classes.
+2025-09-28 09:27:07,585 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:27:29,759 PCL INFO: Epoch[2] Iteration[50/200] Loss: 3.081, Base Lr: 6.65e-05
+2025-09-28 09:27:52,106 PCL INFO: Epoch[2] Iteration[100/200] Loss: 3.493, Base Lr: 6.65e-05
+2025-09-28 09:28:15,510 PCL INFO: Epoch[2] Iteration[150/200] Loss: 3.736, Base Lr: 6.65e-05
+2025-09-28 09:28:37,940 PCL INFO: Epoch[2] Iteration[200/200] Loss: 3.948, Base Lr: 6.65e-05
+2025-09-28 09:28:37,941 PCL INFO: Epoch 2 done.
+2025-09-28 09:29:07,770 PCL INFO: Memory has 702 classes.
+2025-09-28 09:29:10,435 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:29:32,816 PCL INFO: Epoch[3] Iteration[50/200] Loss: 2.899, Base Lr: 9.80e-05
+2025-09-28 09:29:55,051 PCL INFO: Epoch[3] Iteration[100/200] Loss: 3.231, Base Lr: 9.80e-05
+2025-09-28 09:30:17,261 PCL INFO: Epoch[3] Iteration[150/200] Loss: 3.453, Base Lr: 9.80e-05
+2025-09-28 09:30:42,292 PCL INFO: Epoch[3] Iteration[200/200] Loss: 3.638, Base Lr: 9.80e-05
+2025-09-28 09:30:42,293 PCL INFO: Epoch 3 done.
+2025-09-28 09:31:10,332 PCL INFO: Memory has 702 classes.
+2025-09-28 09:31:13,033 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:31:35,431 PCL INFO: Epoch[4] Iteration[50/200] Loss: 2.654, Base Lr: 1.30e-04
+2025-09-28 09:31:57,678 PCL INFO: Epoch[4] Iteration[100/200] Loss: 3.053, Base Lr: 1.30e-04
+2025-09-28 09:32:19,871 PCL INFO: Epoch[4] Iteration[150/200] Loss: 3.283, Base Lr: 1.30e-04
+2025-09-28 09:32:43,556 PCL INFO: Epoch[4] Iteration[200/200] Loss: 3.449, Base Lr: 1.30e-04
+2025-09-28 09:32:43,557 PCL INFO: Epoch 4 done.
+2025-09-28 09:33:11,436 PCL INFO: Memory has 702 classes.
+2025-09-28 09:33:14,063 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:33:36,824 PCL INFO: Epoch[5] Iteration[50/200] Loss: 2.659, Base Lr: 1.61e-04
+2025-09-28 09:33:58,491 PCL INFO: Epoch[5] Iteration[100/200] Loss: 2.978, Base Lr: 1.61e-04
+2025-09-28 09:34:21,160 PCL INFO: Epoch[5] Iteration[150/200] Loss: 3.177, Base Lr: 1.61e-04
+2025-09-28 09:34:44,011 PCL INFO: Epoch[5] Iteration[200/200] Loss: 3.357, Base Lr: 1.61e-04
+2025-09-28 09:34:44,012 PCL INFO: Epoch 5 done.
+2025-09-28 09:35:12,231 PCL INFO: Memory has 702 classes.
+2025-09-28 09:35:13,905 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:35:36,282 PCL INFO: Epoch[6] Iteration[50/200] Loss: 2.525, Base Lr: 1.93e-04
+2025-09-28 09:35:58,630 PCL INFO: Epoch[6] Iteration[100/200] Loss: 2.822, Base Lr: 1.93e-04
+2025-09-28 09:36:21,408 PCL INFO: Epoch[6] Iteration[150/200] Loss: 3.046, Base Lr: 1.93e-04
+2025-09-28 09:36:44,521 PCL INFO: Epoch[6] Iteration[200/200] Loss: 3.231, Base Lr: 1.93e-04
+2025-09-28 09:36:44,522 PCL INFO: Epoch 6 done.
+2025-09-28 09:37:13,566 PCL INFO: Memory has 702 classes.
+2025-09-28 09:37:17,087 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:37:38,300 PCL INFO: Epoch[7] Iteration[50/200] Loss: 2.440, Base Lr: 2.24e-04
+2025-09-28 09:38:00,373 PCL INFO: Epoch[7] Iteration[100/200] Loss: 2.683, Base Lr: 2.24e-04
+2025-09-28 09:38:24,195 PCL INFO: Epoch[7] Iteration[150/200] Loss: 2.929, Base Lr: 2.24e-04
+2025-09-28 09:38:46,222 PCL INFO: Epoch[7] Iteration[200/200] Loss: 3.069, Base Lr: 2.24e-04
+2025-09-28 09:38:46,222 PCL INFO: Epoch 7 done.
+2025-09-28 09:39:16,715 PCL INFO: Memory has 702 classes.
+2025-09-28 09:39:19,330 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:39:41,719 PCL INFO: Epoch[8] Iteration[50/200] Loss: 2.413, Base Lr: 2.55e-04
+2025-09-28 09:40:03,667 PCL INFO: Epoch[8] Iteration[100/200] Loss: 2.694, Base Lr: 2.55e-04
+2025-09-28 09:40:27,957 PCL INFO: Epoch[8] Iteration[150/200] Loss: 2.872, Base Lr: 2.55e-04
+2025-09-28 09:40:50,915 PCL INFO: Epoch[8] Iteration[200/200] Loss: 2.987, Base Lr: 2.55e-04
+2025-09-28 09:40:50,916 PCL INFO: Epoch 8 done.
+2025-09-28 09:41:19,037 PCL INFO: Memory has 702 classes.
+2025-09-28 09:41:21,704 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:41:43,801 PCL INFO: Epoch[9] Iteration[50/200] Loss: 2.382, Base Lr: 2.87e-04
+2025-09-28 09:42:06,919 PCL INFO: Epoch[9] Iteration[100/200] Loss: 2.617, Base Lr: 2.87e-04
+2025-09-28 09:42:29,721 PCL INFO: Epoch[9] Iteration[150/200] Loss: 2.779, Base Lr: 2.87e-04
+2025-09-28 09:42:57,471 PCL INFO: Epoch[9] Iteration[200/200] Loss: 2.942, Base Lr: 2.87e-04
+2025-09-28 09:42:57,472 PCL INFO: Epoch 9 done.
+2025-09-28 09:43:27,062 PCL INFO: Memory has 702 classes.
+2025-09-28 09:43:29,649 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:43:51,852 PCL INFO: Epoch[10] Iteration[50/200] Loss: 2.233, Base Lr: 3.18e-04
+2025-09-28 09:44:18,272 PCL INFO: Epoch[10] Iteration[100/200] Loss: 2.515, Base Lr: 3.18e-04
+2025-09-28 09:44:47,590 PCL INFO: Epoch[10] Iteration[150/200] Loss: 2.651, Base Lr: 3.18e-04
+2025-09-28 09:45:14,487 PCL INFO: Epoch[10] Iteration[200/200] Loss: 2.821, Base Lr: 3.18e-04
+2025-09-28 09:45:14,487 PCL INFO: Epoch 10 done.
+2025-09-28 09:46:34,760 PCL INFO: Validation Results - Epoch: 10
+2025-09-28 09:46:34,761 PCL INFO: mAP: 72.6%
+2025-09-28 09:46:34,761 PCL INFO: CMC curve, Rank-1  :86.2%
+2025-09-28 09:46:34,761 PCL INFO: CMC curve, Rank-5  :93.8%
+2025-09-28 09:46:34,761 PCL INFO: CMC curve, Rank-10 :95.4%
+2025-09-28 09:47:03,670 PCL INFO: Memory has 702 classes.
+2025-09-28 09:47:07,180 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:47:28,566 PCL INFO: Epoch[11] Iteration[50/200] Loss: 2.204, Base Lr: 3.50e-04
+2025-09-28 09:47:52,224 PCL INFO: Epoch[11] Iteration[100/200] Loss: 2.434, Base Lr: 3.50e-04
+2025-09-28 09:48:14,175 PCL INFO: Epoch[11] Iteration[150/200] Loss: 2.560, Base Lr: 3.50e-04
+2025-09-28 09:48:36,513 PCL INFO: Epoch[11] Iteration[200/200] Loss: 2.728, Base Lr: 3.50e-04
+2025-09-28 09:48:36,514 PCL INFO: Epoch 11 done.
+2025-09-28 09:49:06,620 PCL INFO: Memory has 702 classes.
+2025-09-28 09:49:09,371 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:49:32,682 PCL INFO: Epoch[12] Iteration[50/200] Loss: 2.146, Base Lr: 3.50e-04
+2025-09-28 09:49:55,128 PCL INFO: Epoch[12] Iteration[100/200] Loss: 2.359, Base Lr: 3.50e-04
+2025-09-28 09:50:17,484 PCL INFO: Epoch[12] Iteration[150/200] Loss: 2.546, Base Lr: 3.50e-04
+2025-09-28 09:50:40,021 PCL INFO: Epoch[12] Iteration[200/200] Loss: 2.611, Base Lr: 3.50e-04
+2025-09-28 09:50:40,022 PCL INFO: Epoch 12 done.
+2025-09-28 09:51:08,950 PCL INFO: Memory has 702 classes.
+2025-09-28 09:51:11,608 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:51:35,921 PCL INFO: Epoch[13] Iteration[50/200] Loss: 1.979, Base Lr: 3.50e-04
+2025-09-28 09:51:57,324 PCL INFO: Epoch[13] Iteration[100/200] Loss: 2.234, Base Lr: 3.50e-04
+2025-09-28 09:52:19,371 PCL INFO: Epoch[13] Iteration[150/200] Loss: 2.351, Base Lr: 3.50e-04
+2025-09-28 09:52:41,706 PCL INFO: Epoch[13] Iteration[200/200] Loss: 2.410, Base Lr: 3.50e-04
+2025-09-28 09:52:41,707 PCL INFO: Epoch 13 done.
+2025-09-28 09:53:10,149 PCL INFO: Memory has 702 classes.
+2025-09-28 09:53:12,803 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:53:37,362 PCL INFO: Epoch[14] Iteration[50/200] Loss: 1.969, Base Lr: 3.50e-04
+2025-09-28 09:53:58,402 PCL INFO: Epoch[14] Iteration[100/200] Loss: 2.117, Base Lr: 3.50e-04
+2025-09-28 09:54:21,609 PCL INFO: Epoch[14] Iteration[150/200] Loss: 2.239, Base Lr: 3.50e-04
+2025-09-28 09:54:42,794 PCL INFO: Epoch[14] Iteration[200/200] Loss: 2.315, Base Lr: 3.50e-04
+2025-09-28 09:54:42,794 PCL INFO: Epoch 14 done.
+2025-09-28 09:55:11,235 PCL INFO: Memory has 702 classes.
+2025-09-28 09:55:12,730 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:55:36,981 PCL INFO: Epoch[15] Iteration[50/200] Loss: 1.876, Base Lr: 3.50e-04
+2025-09-28 09:55:59,101 PCL INFO: Epoch[15] Iteration[100/200] Loss: 2.055, Base Lr: 3.50e-04
+2025-09-28 09:56:21,402 PCL INFO: Epoch[15] Iteration[150/200] Loss: 2.163, Base Lr: 3.50e-04
+2025-09-28 09:56:43,768 PCL INFO: Epoch[15] Iteration[200/200] Loss: 2.207, Base Lr: 3.50e-04
+2025-09-28 09:56:43,768 PCL INFO: Epoch 15 done.
+2025-09-28 09:57:13,263 PCL INFO: Memory has 702 classes.
+2025-09-28 09:57:15,803 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:57:38,922 PCL INFO: Epoch[16] Iteration[50/200] Loss: 1.852, Base Lr: 3.50e-04
+2025-09-28 09:58:01,340 PCL INFO: Epoch[16] Iteration[100/200] Loss: 1.997, Base Lr: 3.50e-04
+2025-09-28 09:58:23,348 PCL INFO: Epoch[16] Iteration[150/200] Loss: 2.089, Base Lr: 3.50e-04
+2025-09-28 09:58:45,425 PCL INFO: Epoch[16] Iteration[200/200] Loss: 2.114, Base Lr: 3.50e-04
+2025-09-28 09:58:45,426 PCL INFO: Epoch 16 done.
+2025-09-28 09:59:16,102 PCL INFO: Memory has 702 classes.
+2025-09-28 09:59:18,792 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 09:59:42,030 PCL INFO: Epoch[17] Iteration[50/200] Loss: 1.829, Base Lr: 3.50e-04
+2025-09-28 10:00:03,690 PCL INFO: Epoch[17] Iteration[100/200] Loss: 1.912, Base Lr: 3.50e-04
+2025-09-28 10:00:26,093 PCL INFO: Epoch[17] Iteration[150/200] Loss: 2.001, Base Lr: 3.50e-04
+2025-09-28 10:00:48,138 PCL INFO: Epoch[17] Iteration[200/200] Loss: 2.034, Base Lr: 3.50e-04
+2025-09-28 10:00:48,138 PCL INFO: Epoch 17 done.
+2025-09-28 10:01:19,934 PCL INFO: Memory has 702 classes.
+2025-09-28 10:01:22,471 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:01:49,159 PCL INFO: Epoch[18] Iteration[50/200] Loss: 1.748, Base Lr: 3.50e-04
+2025-09-28 10:02:11,567 PCL INFO: Epoch[18] Iteration[100/200] Loss: 1.808, Base Lr: 3.50e-04
+2025-09-28 10:02:33,940 PCL INFO: Epoch[18] Iteration[150/200] Loss: 1.902, Base Lr: 3.50e-04
+2025-09-28 10:02:55,714 PCL INFO: Epoch[18] Iteration[200/200] Loss: 1.944, Base Lr: 3.50e-04
+2025-09-28 10:02:55,714 PCL INFO: Epoch 18 done.
+2025-09-28 10:03:26,437 PCL INFO: Memory has 702 classes.
+2025-09-28 10:03:29,241 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:03:50,569 PCL INFO: Epoch[19] Iteration[50/200] Loss: 1.717, Base Lr: 3.50e-04
+2025-09-28 10:04:12,964 PCL INFO: Epoch[19] Iteration[100/200] Loss: 1.832, Base Lr: 3.50e-04
+2025-09-28 10:04:35,005 PCL INFO: Epoch[19] Iteration[150/200] Loss: 1.900, Base Lr: 3.50e-04
+2025-09-28 10:04:57,057 PCL INFO: Epoch[19] Iteration[200/200] Loss: 1.908, Base Lr: 3.50e-04
+2025-09-28 10:04:57,058 PCL INFO: Epoch 19 done.
+2025-09-28 10:05:32,155 PCL INFO: Memory has 702 classes.
+2025-09-28 10:05:35,572 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:06:03,604 PCL INFO: Epoch[20] Iteration[50/200] Loss: 1.659, Base Lr: 3.50e-04
+2025-09-28 10:06:29,043 PCL INFO: Epoch[20] Iteration[100/200] Loss: 1.743, Base Lr: 3.50e-04
+2025-09-28 10:06:51,443 PCL INFO: Epoch[20] Iteration[150/200] Loss: 1.822, Base Lr: 3.50e-04
+2025-09-28 10:07:13,781 PCL INFO: Epoch[20] Iteration[200/200] Loss: 1.789, Base Lr: 3.50e-04
+2025-09-28 10:07:13,782 PCL INFO: Epoch 20 done.
+2025-09-28 10:08:35,890 PCL INFO: Validation Results - Epoch: 20
+2025-09-28 10:08:35,890 PCL INFO: mAP: 77.3%
+2025-09-28 10:08:35,890 PCL INFO: CMC curve, Rank-1  :90.8%
+2025-09-28 10:08:35,890 PCL INFO: CMC curve, Rank-5  :95.7%
+2025-09-28 10:08:35,891 PCL INFO: CMC curve, Rank-10 :97.0%
+2025-09-28 10:09:05,983 PCL INFO: Memory has 702 classes.
+2025-09-28 10:09:08,699 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:09:31,325 PCL INFO: Epoch[21] Iteration[50/200] Loss: 1.556, Base Lr: 3.50e-04
+2025-09-28 10:09:52,866 PCL INFO: Epoch[21] Iteration[100/200] Loss: 1.669, Base Lr: 3.50e-04
+2025-09-28 10:10:14,914 PCL INFO: Epoch[21] Iteration[150/200] Loss: 1.706, Base Lr: 3.50e-04
+2025-09-28 10:10:38,790 PCL INFO: Epoch[21] Iteration[200/200] Loss: 1.729, Base Lr: 3.50e-04
+2025-09-28 10:10:38,790 PCL INFO: Epoch 21 done.
+2025-09-28 10:11:07,383 PCL INFO: Memory has 702 classes.
+2025-09-28 10:11:09,035 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:11:31,149 PCL INFO: Epoch[22] Iteration[50/200] Loss: 1.485, Base Lr: 3.50e-04
+2025-09-28 10:11:53,492 PCL INFO: Epoch[22] Iteration[100/200] Loss: 1.544, Base Lr: 3.50e-04
+2025-09-28 10:12:15,244 PCL INFO: Epoch[22] Iteration[150/200] Loss: 1.599, Base Lr: 3.50e-04
+2025-09-28 10:12:40,156 PCL INFO: Epoch[22] Iteration[200/200] Loss: 1.632, Base Lr: 3.50e-04
+2025-09-28 10:12:40,156 PCL INFO: Epoch 22 done.
+2025-09-28 10:13:10,654 PCL INFO: Memory has 702 classes.
+2025-09-28 10:13:12,988 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:13:34,210 PCL INFO: Epoch[23] Iteration[50/200] Loss: 1.487, Base Lr: 3.50e-04
+2025-09-28 10:13:56,560 PCL INFO: Epoch[23] Iteration[100/200] Loss: 1.573, Base Lr: 3.50e-04
+2025-09-28 10:14:18,437 PCL INFO: Epoch[23] Iteration[150/200] Loss: 1.627, Base Lr: 3.50e-04
+2025-09-28 10:14:42,443 PCL INFO: Epoch[23] Iteration[200/200] Loss: 1.628, Base Lr: 3.50e-04
+2025-09-28 10:14:42,443 PCL INFO: Epoch 23 done.
+2025-09-28 10:15:12,569 PCL INFO: Memory has 702 classes.
+2025-09-28 10:15:15,234 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:15:37,579 PCL INFO: Epoch[24] Iteration[50/200] Loss: 1.435, Base Lr: 3.50e-04
+2025-09-28 10:15:59,775 PCL INFO: Epoch[24] Iteration[100/200] Loss: 1.537, Base Lr: 3.50e-04
+2025-09-28 10:16:23,397 PCL INFO: Epoch[24] Iteration[150/200] Loss: 1.572, Base Lr: 3.50e-04
+2025-09-28 10:16:46,465 PCL INFO: Epoch[24] Iteration[200/200] Loss: 1.550, Base Lr: 3.50e-04
+2025-09-28 10:16:46,466 PCL INFO: Epoch 24 done.
+2025-09-28 10:17:14,703 PCL INFO: Memory has 702 classes.
+2025-09-28 10:17:17,333 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:17:39,603 PCL INFO: Epoch[25] Iteration[50/200] Loss: 1.450, Base Lr: 3.50e-04
+2025-09-28 10:18:01,828 PCL INFO: Epoch[25] Iteration[100/200] Loss: 1.504, Base Lr: 3.50e-04
+2025-09-28 10:18:25,597 PCL INFO: Epoch[25] Iteration[150/200] Loss: 1.540, Base Lr: 3.50e-04
+2025-09-28 10:18:47,517 PCL INFO: Epoch[25] Iteration[200/200] Loss: 1.515, Base Lr: 3.50e-04
+2025-09-28 10:18:47,518 PCL INFO: Epoch 25 done.
+2025-09-28 10:19:15,676 PCL INFO: Memory has 702 classes.
+2025-09-28 10:19:18,327 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:19:40,279 PCL INFO: Epoch[26] Iteration[50/200] Loss: 1.345, Base Lr: 3.50e-04
+2025-09-28 10:20:02,343 PCL INFO: Epoch[26] Iteration[100/200] Loss: 1.454, Base Lr: 3.50e-04
+2025-09-28 10:20:30,375 PCL INFO: Epoch[26] Iteration[150/200] Loss: 1.475, Base Lr: 3.50e-04
+2025-09-28 10:20:53,313 PCL INFO: Epoch[26] Iteration[200/200] Loss: 1.422, Base Lr: 3.50e-04
+2025-09-28 10:20:53,313 PCL INFO: Epoch 26 done.
+2025-09-28 10:21:21,386 PCL INFO: Memory has 702 classes.
+2025-09-28 10:21:24,068 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:21:46,277 PCL INFO: Epoch[27] Iteration[50/200] Loss: 1.289, Base Lr: 3.50e-04
+2025-09-28 10:22:08,426 PCL INFO: Epoch[27] Iteration[100/200] Loss: 1.379, Base Lr: 3.50e-04
+2025-09-28 10:22:32,561 PCL INFO: Epoch[27] Iteration[150/200] Loss: 1.436, Base Lr: 3.50e-04
+2025-09-28 10:22:53,843 PCL INFO: Epoch[27] Iteration[200/200] Loss: 1.392, Base Lr: 3.50e-04
+2025-09-28 10:22:53,844 PCL INFO: Epoch 27 done.
+2025-09-28 10:23:21,894 PCL INFO: Memory has 702 classes.
+2025-09-28 10:23:24,529 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:23:46,631 PCL INFO: Epoch[28] Iteration[50/200] Loss: 1.283, Base Lr: 3.50e-04
+2025-09-28 10:24:09,056 PCL INFO: Epoch[28] Iteration[100/200] Loss: 1.340, Base Lr: 3.50e-04
+2025-09-28 10:24:32,652 PCL INFO: Epoch[28] Iteration[150/200] Loss: 1.355, Base Lr: 3.50e-04
+2025-09-28 10:24:54,989 PCL INFO: Epoch[28] Iteration[200/200] Loss: 1.334, Base Lr: 3.50e-04
+2025-09-28 10:24:54,990 PCL INFO: Epoch 28 done.
+2025-09-28 10:25:23,005 PCL INFO: Memory has 702 classes.
+2025-09-28 10:25:25,797 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:25:48,166 PCL INFO: Epoch[29] Iteration[50/200] Loss: 1.217, Base Lr: 3.50e-04
+2025-09-28 10:26:13,364 PCL INFO: Epoch[29] Iteration[100/200] Loss: 1.264, Base Lr: 3.50e-04
+2025-09-28 10:26:41,403 PCL INFO: Epoch[29] Iteration[150/200] Loss: 1.281, Base Lr: 3.50e-04
+2025-09-28 10:27:10,764 PCL INFO: Epoch[29] Iteration[200/200] Loss: 1.256, Base Lr: 3.50e-04
+2025-09-28 10:27:10,764 PCL INFO: Epoch 29 done.
+2025-09-28 10:27:42,494 PCL INFO: Memory has 702 classes.
+2025-09-28 10:27:45,192 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:28:07,232 PCL INFO: Epoch[30] Iteration[50/200] Loss: 1.218, Base Lr: 3.50e-04
+2025-09-28 10:28:29,482 PCL INFO: Epoch[30] Iteration[100/200] Loss: 1.281, Base Lr: 3.50e-04
+2025-09-28 10:28:51,842 PCL INFO: Epoch[30] Iteration[150/200] Loss: 1.274, Base Lr: 3.50e-04
+2025-09-28 10:29:13,817 PCL INFO: Epoch[30] Iteration[200/200] Loss: 1.233, Base Lr: 3.50e-04
+2025-09-28 10:29:13,817 PCL INFO: Epoch 30 done.
+2025-09-28 10:30:34,679 PCL INFO: Validation Results - Epoch: 30
+2025-09-28 10:30:34,680 PCL INFO: mAP: 79.8%
+2025-09-28 10:30:34,680 PCL INFO: CMC curve, Rank-1  :91.2%
+2025-09-28 10:30:34,680 PCL INFO: CMC curve, Rank-5  :95.9%
+2025-09-28 10:30:34,680 PCL INFO: CMC curve, Rank-10 :96.9%
+2025-09-28 10:31:03,079 PCL INFO: Memory has 702 classes.
+2025-09-28 10:31:05,880 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:31:28,234 PCL INFO: Epoch[31] Iteration[50/200] Loss: 1.202, Base Lr: 3.50e-05
+2025-09-28 10:31:51,716 PCL INFO: Epoch[31] Iteration[100/200] Loss: 1.218, Base Lr: 3.50e-05
+2025-09-28 10:32:13,927 PCL INFO: Epoch[31] Iteration[150/200] Loss: 1.209, Base Lr: 3.50e-05
+2025-09-28 10:32:36,279 PCL INFO: Epoch[31] Iteration[200/200] Loss: 1.180, Base Lr: 3.50e-05
+2025-09-28 10:32:36,279 PCL INFO: Epoch 31 done.
+2025-09-28 10:33:04,966 PCL INFO: Memory has 702 classes.
+2025-09-28 10:33:07,661 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:33:31,198 PCL INFO: Epoch[32] Iteration[50/200] Loss: 1.146, Base Lr: 3.50e-05
+2025-09-28 10:33:54,282 PCL INFO: Epoch[32] Iteration[100/200] Loss: 1.170, Base Lr: 3.50e-05
+2025-09-28 10:34:15,493 PCL INFO: Epoch[32] Iteration[150/200] Loss: 1.177, Base Lr: 3.50e-05
+2025-09-28 10:34:37,841 PCL INFO: Epoch[32] Iteration[200/200] Loss: 1.130, Base Lr: 3.50e-05
+2025-09-28 10:34:37,841 PCL INFO: Epoch 32 done.
+2025-09-28 10:35:06,465 PCL INFO: Memory has 702 classes.
+2025-09-28 10:35:09,098 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:35:33,505 PCL INFO: Epoch[33] Iteration[50/200] Loss: 1.116, Base Lr: 3.50e-05
+2025-09-28 10:35:54,572 PCL INFO: Epoch[33] Iteration[100/200] Loss: 1.124, Base Lr: 3.50e-05
+2025-09-28 10:36:16,920 PCL INFO: Epoch[33] Iteration[150/200] Loss: 1.122, Base Lr: 3.50e-05
+2025-09-28 10:36:38,960 PCL INFO: Epoch[33] Iteration[200/200] Loss: 1.081, Base Lr: 3.50e-05
+2025-09-28 10:36:38,960 PCL INFO: Epoch 33 done.
+2025-09-28 10:37:07,581 PCL INFO: Memory has 702 classes.
+2025-09-28 10:37:10,213 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:37:35,259 PCL INFO: Epoch[34] Iteration[50/200] Loss: 1.121, Base Lr: 3.50e-05
+2025-09-28 10:37:55,689 PCL INFO: Epoch[34] Iteration[100/200] Loss: 1.171, Base Lr: 3.50e-05
+2025-09-28 10:38:17,972 PCL INFO: Epoch[34] Iteration[150/200] Loss: 1.155, Base Lr: 3.50e-05
+2025-09-28 10:38:40,231 PCL INFO: Epoch[34] Iteration[200/200] Loss: 1.097, Base Lr: 3.50e-05
+2025-09-28 10:38:40,232 PCL INFO: Epoch 34 done.
+2025-09-28 10:39:09,591 PCL INFO: Memory has 702 classes.
+2025-09-28 10:39:12,581 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:39:41,895 PCL INFO: Epoch[35] Iteration[50/200] Loss: 1.107, Base Lr: 3.50e-05
+2025-09-28 10:40:03,371 PCL INFO: Epoch[35] Iteration[100/200] Loss: 1.120, Base Lr: 3.50e-05
+2025-09-28 10:40:25,711 PCL INFO: Epoch[35] Iteration[150/200] Loss: 1.107, Base Lr: 3.50e-05
+2025-09-28 10:40:47,761 PCL INFO: Epoch[35] Iteration[200/200] Loss: 1.086, Base Lr: 3.50e-05
+2025-09-28 10:40:47,762 PCL INFO: Epoch 35 done.
+2025-09-28 10:41:16,668 PCL INFO: Memory has 702 classes.
+2025-09-28 10:41:17,390 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:41:40,288 PCL INFO: Epoch[36] Iteration[50/200] Loss: 1.118, Base Lr: 3.50e-05
+2025-09-28 10:42:02,140 PCL INFO: Epoch[36] Iteration[100/200] Loss: 1.126, Base Lr: 3.50e-05
+2025-09-28 10:42:24,398 PCL INFO: Epoch[36] Iteration[150/200] Loss: 1.101, Base Lr: 3.50e-05
+2025-09-28 10:42:46,756 PCL INFO: Epoch[36] Iteration[200/200] Loss: 1.069, Base Lr: 3.50e-05
+2025-09-28 10:42:46,757 PCL INFO: Epoch 36 done.
+2025-09-28 10:43:15,210 PCL INFO: Memory has 702 classes.
+2025-09-28 10:43:16,801 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:43:39,668 PCL INFO: Epoch[37] Iteration[50/200] Loss: 1.090, Base Lr: 3.50e-05
+2025-09-28 10:44:01,939 PCL INFO: Epoch[37] Iteration[100/200] Loss: 1.129, Base Lr: 3.50e-05
+2025-09-28 10:44:23,979 PCL INFO: Epoch[37] Iteration[150/200] Loss: 1.116, Base Lr: 3.50e-05
+2025-09-28 10:44:46,331 PCL INFO: Epoch[37] Iteration[200/200] Loss: 1.071, Base Lr: 3.50e-05
+2025-09-28 10:44:46,331 PCL INFO: Epoch 37 done.
+2025-09-28 10:45:16,990 PCL INFO: Memory has 702 classes.
+2025-09-28 10:45:19,429 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:45:42,148 PCL INFO: Epoch[38] Iteration[50/200] Loss: 1.075, Base Lr: 3.50e-05
+2025-09-28 10:46:04,195 PCL INFO: Epoch[38] Iteration[100/200] Loss: 1.074, Base Lr: 3.50e-05
+2025-09-28 10:46:26,532 PCL INFO: Epoch[38] Iteration[150/200] Loss: 1.065, Base Lr: 3.50e-05
+2025-09-28 10:46:49,344 PCL INFO: Epoch[38] Iteration[200/200] Loss: 1.047, Base Lr: 3.50e-05
+2025-09-28 10:46:49,344 PCL INFO: Epoch 38 done.
+2025-09-28 10:47:20,266 PCL INFO: Memory has 702 classes.
+2025-09-28 10:47:23,178 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:47:51,047 PCL INFO: Epoch[39] Iteration[50/200] Loss: 1.061, Base Lr: 3.50e-05
+2025-09-28 10:48:17,523 PCL INFO: Epoch[39] Iteration[100/200] Loss: 1.102, Base Lr: 3.50e-05
+2025-09-28 10:48:41,143 PCL INFO: Epoch[39] Iteration[150/200] Loss: 1.088, Base Lr: 3.50e-05
+2025-09-28 10:49:03,294 PCL INFO: Epoch[39] Iteration[200/200] Loss: 1.039, Base Lr: 3.50e-05
+2025-09-28 10:49:03,295 PCL INFO: Epoch 39 done.
+2025-09-28 10:49:31,015 PCL INFO: Memory has 702 classes.
+2025-09-28 10:49:33,627 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:49:55,598 PCL INFO: Epoch[40] Iteration[50/200] Loss: 1.092, Base Lr: 3.50e-05
+2025-09-28 10:50:17,723 PCL INFO: Epoch[40] Iteration[100/200] Loss: 1.109, Base Lr: 3.50e-05
+2025-09-28 10:50:42,465 PCL INFO: Epoch[40] Iteration[150/200] Loss: 1.084, Base Lr: 3.50e-05
+2025-09-28 10:51:02,631 PCL INFO: Epoch[40] Iteration[200/200] Loss: 1.038, Base Lr: 3.50e-05
+2025-09-28 10:51:02,631 PCL INFO: Epoch 40 done.
+2025-09-28 10:52:18,196 PCL INFO: Validation Results - Epoch: 40
+2025-09-28 10:52:18,196 PCL INFO: mAP: 82.1%
+2025-09-28 10:52:18,196 PCL INFO: CMC curve, Rank-1  :91.7%
+2025-09-28 10:52:18,197 PCL INFO: CMC curve, Rank-5  :96.0%
+2025-09-28 10:52:18,197 PCL INFO: CMC curve, Rank-10 :97.4%
+2025-09-28 10:52:48,517 PCL INFO: Memory has 702 classes.
+2025-09-28 10:52:50,722 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:53:13,713 PCL INFO: Epoch[41] Iteration[50/200] Loss: 1.050, Base Lr: 3.50e-05
+2025-09-28 10:53:35,893 PCL INFO: Epoch[41] Iteration[100/200] Loss: 1.086, Base Lr: 3.50e-05
+2025-09-28 10:53:58,247 PCL INFO: Epoch[41] Iteration[150/200] Loss: 1.070, Base Lr: 3.50e-05
+2025-09-28 10:54:20,191 PCL INFO: Epoch[41] Iteration[200/200] Loss: 1.015, Base Lr: 3.50e-05
+2025-09-28 10:54:20,191 PCL INFO: Epoch 41 done.
+2025-09-28 10:54:51,674 PCL INFO: Memory has 702 classes.
+2025-09-28 10:54:54,080 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:55:16,001 PCL INFO: Epoch[42] Iteration[50/200] Loss: 1.100, Base Lr: 3.50e-05
+2025-09-28 10:55:38,175 PCL INFO: Epoch[42] Iteration[100/200] Loss: 1.118, Base Lr: 3.50e-05
+2025-09-28 10:56:00,581 PCL INFO: Epoch[42] Iteration[150/200] Loss: 1.086, Base Lr: 3.50e-05
+2025-09-28 10:56:22,502 PCL INFO: Epoch[42] Iteration[200/200] Loss: 1.034, Base Lr: 3.50e-05
+2025-09-28 10:56:22,503 PCL INFO: Epoch 42 done.
+2025-09-28 10:56:52,661 PCL INFO: Memory has 702 classes.
+2025-09-28 10:56:55,193 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:57:16,419 PCL INFO: Epoch[43] Iteration[50/200] Loss: 1.042, Base Lr: 3.50e-05
+2025-09-28 10:57:38,756 PCL INFO: Epoch[43] Iteration[100/200] Loss: 1.067, Base Lr: 3.50e-05
+2025-09-28 10:58:02,431 PCL INFO: Epoch[43] Iteration[150/200] Loss: 1.058, Base Lr: 3.50e-05
+2025-09-28 10:58:29,573 PCL INFO: Epoch[43] Iteration[200/200] Loss: 1.016, Base Lr: 3.50e-05
+2025-09-28 10:58:29,574 PCL INFO: Epoch 43 done.
+2025-09-28 10:59:00,884 PCL INFO: Memory has 702 classes.
+2025-09-28 10:59:02,269 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 10:59:24,366 PCL INFO: Epoch[44] Iteration[50/200] Loss: 1.028, Base Lr: 3.50e-05
+2025-09-28 10:59:46,711 PCL INFO: Epoch[44] Iteration[100/200] Loss: 1.057, Base Lr: 3.50e-05
+2025-09-28 11:00:08,918 PCL INFO: Epoch[44] Iteration[150/200] Loss: 1.046, Base Lr: 3.50e-05
+2025-09-28 11:00:30,954 PCL INFO: Epoch[44] Iteration[200/200] Loss: 1.025, Base Lr: 3.50e-05
+2025-09-28 11:00:30,955 PCL INFO: Epoch 44 done.
+2025-09-28 11:01:02,361 PCL INFO: Memory has 702 classes.
+2025-09-28 11:01:05,179 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:01:27,157 PCL INFO: Epoch[45] Iteration[50/200] Loss: 1.034, Base Lr: 3.50e-05
+2025-09-28 11:01:49,503 PCL INFO: Epoch[45] Iteration[100/200] Loss: 1.067, Base Lr: 3.50e-05
+2025-09-28 11:02:11,911 PCL INFO: Epoch[45] Iteration[150/200] Loss: 1.052, Base Lr: 3.50e-05
+2025-09-28 11:02:34,599 PCL INFO: Epoch[45] Iteration[200/200] Loss: 1.006, Base Lr: 3.50e-05
+2025-09-28 11:02:34,600 PCL INFO: Epoch 45 done.
+2025-09-28 11:03:05,258 PCL INFO: Memory has 702 classes.
+2025-09-28 11:03:08,001 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:03:30,250 PCL INFO: Epoch[46] Iteration[50/200] Loss: 1.017, Base Lr: 3.50e-05
+2025-09-28 11:03:52,949 PCL INFO: Epoch[46] Iteration[100/200] Loss: 1.095, Base Lr: 3.50e-05
+2025-09-28 11:04:14,675 PCL INFO: Epoch[46] Iteration[150/200] Loss: 1.068, Base Lr: 3.50e-05
+2025-09-28 11:04:39,199 PCL INFO: Epoch[46] Iteration[200/200] Loss: 1.023, Base Lr: 3.50e-05
+2025-09-28 11:04:39,200 PCL INFO: Epoch 46 done.
+2025-09-28 11:05:07,550 PCL INFO: Memory has 702 classes.
+2025-09-28 11:05:10,301 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:05:32,441 PCL INFO: Epoch[47] Iteration[50/200] Loss: 1.052, Base Lr: 3.50e-05
+2025-09-28 11:05:54,810 PCL INFO: Epoch[47] Iteration[100/200] Loss: 1.063, Base Lr: 3.50e-05
+2025-09-28 11:06:17,022 PCL INFO: Epoch[47] Iteration[150/200] Loss: 1.057, Base Lr: 3.50e-05
+2025-09-28 11:06:41,295 PCL INFO: Epoch[47] Iteration[200/200] Loss: 1.026, Base Lr: 3.50e-05
+2025-09-28 11:06:41,295 PCL INFO: Epoch 47 done.
+2025-09-28 11:07:09,094 PCL INFO: Memory has 702 classes.
+2025-09-28 11:07:11,873 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:07:35,071 PCL INFO: Epoch[48] Iteration[50/200] Loss: 1.012, Base Lr: 3.50e-05
+2025-09-28 11:07:56,396 PCL INFO: Epoch[48] Iteration[100/200] Loss: 1.029, Base Lr: 3.50e-05
+2025-09-28 11:08:19,733 PCL INFO: Epoch[48] Iteration[150/200] Loss: 1.043, Base Lr: 3.50e-05
+2025-09-28 11:08:48,988 PCL INFO: Epoch[48] Iteration[200/200] Loss: 1.023, Base Lr: 3.50e-05
+2025-09-28 11:08:48,989 PCL INFO: Epoch 48 done.
+2025-09-28 11:09:25,150 PCL INFO: Memory has 702 classes.
+2025-09-28 11:09:28,154 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:09:50,782 PCL INFO: Epoch[49] Iteration[50/200] Loss: 1.036, Base Lr: 3.50e-05
+2025-09-28 11:10:12,511 PCL INFO: Epoch[49] Iteration[100/200] Loss: 1.029, Base Lr: 3.50e-05
+2025-09-28 11:10:34,722 PCL INFO: Epoch[49] Iteration[150/200] Loss: 1.025, Base Lr: 3.50e-05
+2025-09-28 11:10:57,068 PCL INFO: Epoch[49] Iteration[200/200] Loss: 0.999, Base Lr: 3.50e-05
+2025-09-28 11:10:57,069 PCL INFO: Epoch 49 done.
+2025-09-28 11:11:27,193 PCL INFO: Memory has 702 classes.
+2025-09-28 11:11:28,616 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:11:52,631 PCL INFO: Epoch[50] Iteration[50/200] Loss: 1.074, Base Lr: 3.50e-05
+2025-09-28 11:12:14,214 PCL INFO: Epoch[50] Iteration[100/200] Loss: 1.031, Base Lr: 3.50e-05
+2025-09-28 11:12:36,581 PCL INFO: Epoch[50] Iteration[150/200] Loss: 1.027, Base Lr: 3.50e-05
+2025-09-28 11:12:58,637 PCL INFO: Epoch[50] Iteration[200/200] Loss: 0.990, Base Lr: 3.50e-05
+2025-09-28 11:12:58,637 PCL INFO: Epoch 50 done.
+2025-09-28 11:14:18,263 PCL INFO: Validation Results - Epoch: 50
+2025-09-28 11:14:18,263 PCL INFO: mAP: 82.4%
+2025-09-28 11:14:18,263 PCL INFO: CMC curve, Rank-1  :91.8%
+2025-09-28 11:14:18,263 PCL INFO: CMC curve, Rank-5  :96.2%
+2025-09-28 11:14:18,263 PCL INFO: CMC curve, Rank-10 :97.6%
+2025-09-28 11:14:46,485 PCL INFO: Memory has 702 classes.
+2025-09-28 11:14:49,242 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:15:12,275 PCL INFO: Epoch[51] Iteration[50/200] Loss: 1.017, Base Lr: 3.50e-06
+2025-09-28 11:15:33,420 PCL INFO: Epoch[51] Iteration[100/200] Loss: 1.030, Base Lr: 3.50e-06
+2025-09-28 11:15:58,699 PCL INFO: Epoch[51] Iteration[150/200] Loss: 1.034, Base Lr: 3.50e-06
+2025-09-28 11:16:19,598 PCL INFO: Epoch[51] Iteration[200/200] Loss: 0.984, Base Lr: 3.50e-06
+2025-09-28 11:16:19,598 PCL INFO: Epoch 51 done.
+2025-09-28 11:16:47,555 PCL INFO: Memory has 702 classes.
+2025-09-28 11:16:48,890 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:17:15,873 PCL INFO: Epoch[52] Iteration[50/200] Loss: 1.042, Base Lr: 3.50e-06
+2025-09-28 11:17:31,975 PCL INFO: Epoch[52] Iteration[100/200] Loss: 1.038, Base Lr: 3.50e-06
+2025-09-28 11:17:46,014 PCL INFO: Epoch[52] Iteration[150/200] Loss: 1.017, Base Lr: 3.50e-06
+2025-09-28 11:17:59,817 PCL INFO: Epoch[52] Iteration[200/200] Loss: 0.982, Base Lr: 3.50e-06
+2025-09-28 11:17:59,817 PCL INFO: Epoch 52 done.
+2025-09-28 11:18:24,918 PCL INFO: Memory has 702 classes.
+2025-09-28 11:18:25,891 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:18:40,873 PCL INFO: Epoch[53] Iteration[50/200] Loss: 1.037, Base Lr: 3.50e-06
+2025-09-28 11:18:55,011 PCL INFO: Epoch[53] Iteration[100/200] Loss: 1.032, Base Lr: 3.50e-06
+2025-09-28 11:19:09,304 PCL INFO: Epoch[53] Iteration[150/200] Loss: 1.025, Base Lr: 3.50e-06
+2025-09-28 11:19:23,417 PCL INFO: Epoch[53] Iteration[200/200] Loss: 0.982, Base Lr: 3.50e-06
+2025-09-28 11:19:23,417 PCL INFO: Epoch 53 done.
+2025-09-28 11:19:48,851 PCL INFO: Memory has 702 classes.
+2025-09-28 11:19:49,801 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:20:04,340 PCL INFO: Epoch[54] Iteration[50/200] Loss: 1.000, Base Lr: 3.50e-06
+2025-09-28 11:20:18,677 PCL INFO: Epoch[54] Iteration[100/200] Loss: 1.009, Base Lr: 3.50e-06
+2025-09-28 11:20:32,251 PCL INFO: Epoch[54] Iteration[150/200] Loss: 1.010, Base Lr: 3.50e-06
+2025-09-28 11:20:47,168 PCL INFO: Epoch[54] Iteration[200/200] Loss: 0.962, Base Lr: 3.50e-06
+2025-09-28 11:20:47,169 PCL INFO: Epoch 54 done.
+2025-09-28 11:21:12,223 PCL INFO: Memory has 702 classes.
+2025-09-28 11:21:13,107 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:21:27,699 PCL INFO: Epoch[55] Iteration[50/200] Loss: 1.053, Base Lr: 3.50e-06
+2025-09-28 11:21:41,909 PCL INFO: Epoch[55] Iteration[100/200] Loss: 1.050, Base Lr: 3.50e-06
+2025-09-28 11:21:55,904 PCL INFO: Epoch[55] Iteration[150/200] Loss: 1.029, Base Lr: 3.50e-06
+2025-09-28 11:22:10,832 PCL INFO: Epoch[55] Iteration[200/200] Loss: 0.983, Base Lr: 3.50e-06
+2025-09-28 11:22:10,832 PCL INFO: Epoch 55 done.
+2025-09-28 11:22:35,831 PCL INFO: Memory has 702 classes.
+2025-09-28 11:22:36,841 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:22:50,971 PCL INFO: Epoch[56] Iteration[50/200] Loss: 1.000, Base Lr: 3.50e-06
+2025-09-28 11:23:05,262 PCL INFO: Epoch[56] Iteration[100/200] Loss: 1.039, Base Lr: 3.50e-06
+2025-09-28 11:23:19,282 PCL INFO: Epoch[56] Iteration[150/200] Loss: 1.037, Base Lr: 3.50e-06
+2025-09-28 11:23:34,206 PCL INFO: Epoch[56] Iteration[200/200] Loss: 0.998, Base Lr: 3.50e-06
+2025-09-28 11:23:34,207 PCL INFO: Epoch 56 done.
+2025-09-28 11:23:58,852 PCL INFO: Memory has 702 classes.
+2025-09-28 11:23:59,876 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:24:14,418 PCL INFO: Epoch[57] Iteration[50/200] Loss: 1.013, Base Lr: 3.50e-06
+2025-09-28 11:24:28,388 PCL INFO: Epoch[57] Iteration[100/200] Loss: 1.007, Base Lr: 3.50e-06
+2025-09-28 11:24:43,335 PCL INFO: Epoch[57] Iteration[150/200] Loss: 1.003, Base Lr: 3.50e-06
+2025-09-28 11:24:58,243 PCL INFO: Epoch[57] Iteration[200/200] Loss: 0.972, Base Lr: 3.50e-06
+2025-09-28 11:24:58,244 PCL INFO: Epoch 57 done.
+2025-09-28 11:25:22,914 PCL INFO: Memory has 702 classes.
+2025-09-28 11:25:23,432 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:25:41,627 PCL INFO: Epoch[58] Iteration[50/200] Loss: 1.034, Base Lr: 3.50e-06
+2025-09-28 11:26:00,621 PCL INFO: Epoch[58] Iteration[100/200] Loss: 1.040, Base Lr: 3.50e-06
+2025-09-28 11:26:19,615 PCL INFO: Epoch[58] Iteration[150/200] Loss: 1.031, Base Lr: 3.50e-06
+2025-09-28 11:26:28,838 PCL INFO: Epoch[58] Iteration[200/200] Loss: 0.987, Base Lr: 3.50e-06
+2025-09-28 11:26:28,838 PCL INFO: Epoch 58 done.
+2025-09-28 11:26:43,552 PCL INFO: Memory has 702 classes.
+2025-09-28 11:26:44,023 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:26:52,232 PCL INFO: Epoch[59] Iteration[50/200] Loss: 1.006, Base Lr: 3.50e-06
+2025-09-28 11:27:00,452 PCL INFO: Epoch[59] Iteration[100/200] Loss: 1.024, Base Lr: 3.50e-06
+2025-09-28 11:27:08,608 PCL INFO: Epoch[59] Iteration[150/200] Loss: 1.008, Base Lr: 3.50e-06
+2025-09-28 11:27:16,817 PCL INFO: Epoch[59] Iteration[200/200] Loss: 0.970, Base Lr: 3.50e-06
+2025-09-28 11:27:16,818 PCL INFO: Epoch 59 done.
+2025-09-28 11:27:31,185 PCL INFO: Memory has 702 classes.
+2025-09-28 11:27:31,708 PCL INFO: Create memory bank with shape = torch.Size([702, 1280])
+2025-09-28 11:27:39,905 PCL INFO: Epoch[60] Iteration[50/200] Loss: 1.030, Base Lr: 3.50e-06
+2025-09-28 11:27:48,226 PCL INFO: Epoch[60] Iteration[100/200] Loss: 1.038, Base Lr: 3.50e-06
+2025-09-28 11:27:56,531 PCL INFO: Epoch[60] Iteration[150/200] Loss: 1.024, Base Lr: 3.50e-06
+2025-09-28 11:28:04,623 PCL INFO: Epoch[60] Iteration[200/200] Loss: 0.978, Base Lr: 3.50e-06
+2025-09-28 11:28:04,624 PCL INFO: Epoch 60 done.
+2025-09-28 11:28:44,675 PCL INFO: Validation Results - Epoch: 60
+2025-09-28 11:28:44,675 PCL INFO: mAP: 82.6%
+2025-09-28 11:28:44,675 PCL INFO: CMC curve, Rank-1  :91.8%
+2025-09-28 11:28:44,675 PCL INFO: CMC curve, Rank-5  :96.0%
+2025-09-28 11:28:44,675 PCL INFO: CMC curve, Rank-10 :97.5%
+2025-09-28 11:28:44,755 PCL INFO: Training done.

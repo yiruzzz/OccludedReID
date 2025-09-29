@@ -2,7 +2,7 @@ import torch
 import numpy as np
 import os
 from utils.reranking import re_ranking
-
+import json
 
 def euclidean_distance(qf, gf):
     m = qf.shape[0]
@@ -84,7 +84,7 @@ def eval_func(distmat, q_pids, g_pids, q_camids, g_camids, max_rank=50):
     all_cmc = all_cmc.sum(0) / num_valid_q
     mAP = np.mean(all_AP)
 
-    return all_cmc, mAP
+    return all_cmc, mAP, indices
 
 
 class R1_mAP_eval():
@@ -106,7 +106,8 @@ class R1_mAP_eval():
         self.pids.extend(np.asarray(pid))
         self.camids.extend(np.asarray(camid))
 
-    def compute(self):  # called after each epoch
+    def compute(self, img_paths = None):  # called after each epoch
+       
         feats = torch.cat(self.feats, dim=0)
         if self.feat_norm:
             print("The test feature is normalized")
@@ -128,8 +129,21 @@ class R1_mAP_eval():
         else:
             print('=> Computing DistMat with euclidean_distance')
             distmat = euclidean_distance(qf, gf)
-        cmc, mAP = eval_func(distmat, q_pids, g_pids, q_camids, g_camids)
-
+        cmc, mAP, indices = eval_func(distmat, q_pids, g_pids, q_camids, g_camids)
+        if img_paths is not None:
+            # 存储各个query自己的和对应的前100个gallery路径
+            paths_dict = {}
+            qf_paths = img_paths[:self.num_query]
+            gf_paths = img_paths[self.num_query:]
+            for q_idx in range(self.num_query):
+                order = indices[q_idx]
+                paths_dict[qf_paths[q_idx]] = [gf_paths[i] for i in order[:100]]
+            # 保存到json文件
+            save_path = os.path.join('./result_paths', 'result_paths.json')
+            os.makedirs(os.path.dirname(save_path), exist_ok=True)
+            with open(save_path, 'w') as f:
+                json.dump(paths_dict, f)
+            print(f'Saved result paths to {save_path}')
         return cmc, mAP, distmat, self.pids, self.camids, qf, gf
 
 

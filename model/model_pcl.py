@@ -24,7 +24,7 @@ def weights_init_classifier(m):
         if m.bias:
             nn.init.constant_(m.bias, 0.0)
             
-import clip.clip as clip
+from .clip import clip
 def load_clip_to_cpu(backbone_name, h_resolution, w_resolution, vision_stride_size):
     url = clip._MODELS[backbone_name]
     model_path = clip._download(url)
@@ -60,9 +60,9 @@ class TransReID(nn.Module):
         self.bottleneck_proj.bias.requires_grad_(False)
         self.bottleneck_proj.apply(weights_init_kaiming)
         
-        self.classifier = nn.Linear(self.in_planes_proj+self.in_planes, num_classes, bias=False)
+        self.classifier = nn.Linear(self.in_planes, num_classes, bias=False)
         self.classifier.apply(weights_init_classifier)
-        self.classifier_proj = nn.Linear(self.in_planes_proj, self.num_classes, bias=False)
+        self.classifier_proj = nn.Linear(self.in_planes_proj, num_classes, bias=False)
         self.classifier_proj.apply(weights_init_classifier)
 
         self.h_resolution = int((cfg.INPUT.SIZE_TRAIN[0]-16)//cfg.MODEL.STRIDE_SIZE[0] + 1)
@@ -112,12 +112,17 @@ class TransReID(nn.Module):
         
         out_feat = torch.cat([feat, feat_proj], dim=1)
         
+
+        # 要不然就是改clipreid的classifier成768+512维的
         if self.training:
             
-            # 这里的classifier改成了和pcl一样的768+512维，求同存异，这样clipreid和pcl的模型结构一样，返回值采用clipreid的
+            # 这里的classifier改成了和pcl一样的768维，求同存异，这样clipreid和pcl的模型结构一样，返回值采用clipreid的
+            # 这里的cls_score的维度是batchsize x num_classes
             cls_score = self.classifier(feat)
             cls_score_proj = self.classifier_proj(feat_proj)
-            return [cls_score, cls_score_proj], [img_feature_last, img_feature, img_feature_proj], img_feature_proj
+            # bottkeneck之后的
+            return [cls_score, cls_score_proj], [img_feature_last, feat, img_feature_proj], feat_proj
+            # return [cls_score, cls_score_proj], [img_feature_last, img_feature, img_feature_proj], img_feature_proj
             # return out_feat, logit
         else:
             return out_feat

@@ -1,1 +1,6 @@
-nohup: 无法运行命令 'CUDA_VISIBLE_DEVICES=0': 没有那个文件或目录
+Traceback (most recent call last):
+  File "/data/zyr/OccludedReID/train_pcl.py", line 9, in <module>
+    from datasets.pcl_dataloader import make_pcl_dataloader
+  File "/data/zyr/OccludedReID/datasets/pcl_dataloader.py", line 2, in <module>
+    import torchvision.transforms as T
+ModuleNotFoundError: No module named 'torchvision'

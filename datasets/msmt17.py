@@ -5,12 +5,12 @@ import re
 
 from .bases import BaseImageDataset
 
-class MSMT17_V2(BaseImageDataset):
+class MSMT17(BaseImageDataset):
     
     dataset_dir = 'msmt17'
  
     def __init__(self, root, verbose=True, **kwargs):
-        super(MSMT17_V2, self).__init__()
+        super(MSMT17, self).__init__()
         self.dataset_dir = osp.join(root, self.dataset_dir)
         self.train_dir = osp.join(self.dataset_dir, 'bounding_box_train')
         self.query_dir = osp.join(self.dataset_dir, 'query')

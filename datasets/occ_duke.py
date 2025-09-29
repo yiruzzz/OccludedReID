@@ -33,10 +33,9 @@ class OCC_DukeMTMCreID(BaseImageDataset):
     def __init__(self, root='', verbose=True, pid_begin=0, **kwargs):
         super(OCC_DukeMTMCreID, self).__init__()
         self.dataset_dir = osp.join(root, self.dataset_dir)
-        self.dataset_url = 'http://vision.cs.duke.edu/DukeMTMC/data/misc/DukeMTMC-reID.zip'
-        self.train_dir = osp.join(self.dataset_dir, 'occ_duke/bounding_box_train')
-        self.query_dir = osp.join(self.dataset_dir, 'occ_duke/query')
-        self.gallery_dir = osp.join(self.dataset_dir, 'occ_duke/bounding_box_test')
+        self.train_dir = osp.join(self.dataset_dir, 'bounding_box_train')
+        self.query_dir = osp.join(self.dataset_dir, 'query')
+        self.gallery_dir = osp.join(self.dataset_dir, 'bounding_box_test')
         self.pid_begin = pid_begin
         self._download_data()
         self._check_before_run()

@@ -7,12 +7,14 @@ from timm.data.random_erasing import RandomErasing
 from .sampler import RandomIdentitySampler
 from .duke import DukeMTMCreID
 from .market import Market1501
-from .msmt17_v1 import MSMT17
+from .msmt17 import MSMT17
 from .sampler_ddp import RandomIdentitySampler_DDP
 import torch.distributed as dist
 from .occ_duke import OCC_DukeMTMCreID
+from .cuhk03 import CUHK03
 
 __factory = {
+    'cuhk03': CUHK03,
     'market': Market1501,
     'duke': DukeMTMCreID,
     'msmt17': MSMT17,
