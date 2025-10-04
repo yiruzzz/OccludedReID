@@ -1,0 +1,154 @@
+2025-10-04 18:44:52,346 PCL INFO: Namespace(config_file='configs/pcl/partial.yml', opts=[])
+2025-10-04 18:44:52,346 PCL INFO: Loaded configuration file configs/pcl/partial.yml
+2025-10-04 18:44:52,346 PCL INFO: 
+MODEL:
+  NAME: 'ViT-B-16'
+  STRIDE_SIZE: [16, 16]
+  MEMORY_MOMENTUM: 0.2
+  ID_LOSS_WEIGHT: 0.25
+  PCL_LOSS_WEIGHT: 1.0
+  # SIE_CAMERA: True
+  # SIE_COE : 1.0
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+  PROB: 0.5 # random horizontal flip
+  RE_PROB: 0.5 # random erasing
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+ 
+DATALOADER:
+  NUM_INSTANCE: 8
+  NUM_WORKERS: 8
+
+SOLVER:
+  IMS_PER_BATCH: 64
+  OPTIMIZER_NAME: "SGD"
+  BASE_LR: 3.5e-4
+  WARMUP_METHOD: 'linear'
+  WARMUP_ITERS: 10
+  WARMUP_FACTOR: 0.1
+  WEIGHT_DECAY: 5.0e-4
+  MAX_EPOCHS: 60
+  CHECKPOINT_PERIOD: 60
+  LOG_PERIOD: 50
+  EVAL_PERIOD: 10
+  ITERS: 200
+  
+  STEPS: [30, 50]
+  GAMMA: 0.1
+  
+TEST:
+  EVAL: True
+  IMS_PER_BATCH: 64
+  RE_RANKING: False
+
+DATASETS:
+#   NAMES: ('market')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/market'
+
+#   NAMES: ('duke')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/duke'
+
+#   NAMES: ('occ_duke')
+#   ROOT_DIR: ('/data/zyr/datasets/occluded')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/occ_duke'
+
+#   NAMES: ('msmt17')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/msmt17'
+
+  NAMES: ('partial')
+  ROOT_DIR: ('/data/zyr/datasets/partial')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/partial'
+
+
+# CUDA_VISIBLE_DEVICES=3 python train_pcl.py --config_file configs/person/vit_pcl.yml
+2025-10-04 18:44:52,346 PCL INFO: Running with config:
+DATALOADER:
+  NUM_INSTANCE: 8
+  NUM_WORKERS: 8
+  SAMPLER: softmax
+DATASETS:
+  ATTR_NUM: 30
+  ATTR_PATH: 
+  NAMES: partial
+  ROOT_DIR: /data/zyr/datasets/partial
+INPUT:
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+  PROB: 0.5
+  RE_PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+MODEL:
+  ATT_DROP_RATE: 0.0
+  COS_LAYER: False
+  DEVICE: cuda
+  DEVICE_ID: 0
+  DIST_TRAIN: False
+  DROP_OUT: 0.0
+  DROP_PATH: 0.1
+  I2T_LOSS_WEIGHT: 1.0
+  ID_LOSS_TYPE: softmax
+  ID_LOSS_WEIGHT: 0.25
+  IF_LABELSMOOTH: on
+  IF_WITH_CENTER: no
+  LAST_STRIDE: 1
+  MEMORY_MOMENTUM: 0.2
+  METRIC_LOSS_TYPE: triplet
+  NAME: ViT-B-16
+  NECK: bnneck
+  NO_MARGIN: False
+  PCL_LOSS_WEIGHT: 1.0
+  PRETRAIN_CHOICE: imagenet
+  PRETRAIN_PATH: 
+  SIE_CAMERA: False
+  SIE_COE: 3.0
+  SIE_VIEW: False
+  STRIDE_SIZE: [16, 16]
+  TRANSFORMER_TYPE: None
+  TRIPLET_LOSS_WEIGHT: 1.0
+OUTPUT_DIR: /data/zyr/OccludedReID/logs/vit_pcl/partial
+SOLVER:
+  BASE_LR: 0.00035
+  BIAS_LR_FACTOR: 1
+  CENTER_LOSS_WEIGHT: 0.0005
+  CENTER_LR: 0.5
+  CHECKPOINT_PERIOD: 60
+  COSINE_MARGIN: 0.5
+  COSINE_SCALE: 30
+  EVAL_PERIOD: 10
+  GAMMA: 0.1
+  IMS_PER_BATCH: 64
+  ITERS: 200
+  LARGE_FC_LR: False
+  LOG_PERIOD: 50
+  LR_MIN: 1.6e-05
+  MARGIN: 0.3
+  MAX_EPOCHS: 60
+  MOMENTUM: 0.9
+  OPTIMIZER_NAME: SGD
+  SEED: 1234
+  STEPS: (30, 50)
+  WARMUP_EPOCHS: 5
+  WARMUP_FACTOR: 0.1
+  WARMUP_ITERS: 10
+  WARMUP_LR_INIT: 0.01
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0005
+  WEIGHT_DECAY_BIAS: 0.0005
+TEST:
+  DIST_MAT: dist_mat.npy
+  EVAL: True
+  FEAT_NORM: True
+  IMS_PER_BATCH: 64
+  NECK_FEAT: after
+  RE_RANKING: False
+  WEIGHT: 
+2025-10-04 18:44:54,769 PCL INFO: Enter inferencing

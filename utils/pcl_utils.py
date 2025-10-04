@@ -49,7 +49,7 @@ def extract_image_features(model, cluster_loader, use_amp=False):
     
     model.eval()
     with torch.no_grad():
-        for _, (img, pid, camid, _) in enumerate(tqdm.tqdm(cluster_loader, desc='Extract image features')):
+        for _, (img, pid, camid, _, _) in enumerate(tqdm.tqdm(cluster_loader, desc='Extract image features')):
             img = img.cuda()
             target = pid.cuda()
             camid = camid.cuda()

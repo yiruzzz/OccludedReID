@@ -14,6 +14,8 @@ from .sampler import RandomIdentitySampler
 import torch.distributed as dist
 from .occ_duke import OCC_DukeMTMCreID
 from .cuhk03 import CUHK03
+from .partial_reid import PartialReID
+from .occ_reid import OccReID
 
 FACTORY = {
     'cuhk03': CUHK03,
@@ -21,6 +23,8 @@ FACTORY = {
     'duke': DukeMTMCreID,
     'msmt17': MSMT17,
     'occ_duke': OCC_DukeMTMCreID,
+    'partial': PartialReID,
+    'occ_reid': OccReID,
 }
 
 def make_pcl_dataloader(cfg, all_iters=False):

@@ -1,6 +1,6 @@
-2025-09-29 15:18:49,074 PCL INFO: Namespace(config_file='configs/pcl/cuhk03.yml', opts=[])
-2025-09-29 15:18:49,074 PCL INFO: Loaded configuration file configs/pcl/cuhk03.yml
-2025-09-29 15:18:49,074 PCL INFO: 
+2025-10-03 21:32:03,398 PCL INFO: Namespace(config_file='configs/pcl/cuhk03.yml', opts=[])
+2025-10-03 21:32:03,398 PCL INFO: Loaded configuration file configs/pcl/cuhk03.yml
+2025-10-03 21:32:03,398 PCL INFO: 
 MODEL:
   NAME: 'ViT-B-16'
   STRIDE_SIZE: [16, 16]
@@ -67,7 +67,7 @@ OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/cuhk03'
 # OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_pcl/msmt17'
 
 # CUDA_VISIBLE_DEVICES=3 python train_pcl.py --config_file configs/person/vit_pcl.yml
-2025-09-29 15:18:49,075 PCL INFO: Running with config:
+2025-10-03 21:32:03,399 PCL INFO: Running with config:
 DATALOADER:
   NUM_INSTANCE: 8
   NUM_WORKERS: 8
@@ -145,14 +145,14 @@ SOLVER:
 TEST:
   DIST_MAT: dist_mat.npy
   EVAL: True
-  FEAT_NORM: False
+  FEAT_NORM: True
   IMS_PER_BATCH: 164
   NECK_FEAT: after
   RE_RANKING: False
   WEIGHT: 
-2025-09-29 15:18:51,661 PCL INFO: Enter inferencing
-2025-09-29 15:19:05,561 PCL INFO: Validation Results 
-2025-09-29 15:19:05,562 PCL INFO: mAP: 90.1%
-2025-09-29 15:19:05,562 PCL INFO: CMC curve, Rank-1  :91.7%
-2025-09-29 15:19:05,562 PCL INFO: CMC curve, Rank-5  :96.5%
-2025-09-29 15:19:05,562 PCL INFO: CMC curve, Rank-10 :98.6%
+2025-10-03 21:32:05,826 PCL INFO: Enter inferencing
+2025-10-03 21:32:22,576 PCL INFO: Validation Results 
+2025-10-03 21:32:22,576 PCL INFO: mAP: 8.6%
+2025-10-03 21:32:22,576 PCL INFO: CMC curve, Rank-1  :5.9%
+2025-10-03 21:32:22,576 PCL INFO: CMC curve, Rank-5  :14.3%
+2025-10-03 21:32:22,576 PCL INFO: CMC curve, Rank-10 :19.2%

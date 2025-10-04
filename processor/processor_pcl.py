@@ -4,9 +4,11 @@ import torch
 import torch.nn.functional as F
 from utils.meter import AverageMeter
 from utils.metrics import R1_mAP_eval
+# from utils.metrics_text import R1_mAP_eval
 from torch.cuda import amp
 from utils.pcl_utils import *
 from loss.pcl_loss import ClusterMemoryAMP, CrossEntropyLabelSmooth
+import json
 
 
 def train_pcl(cfg,
@@ -142,6 +144,26 @@ def train_pcl(cfg,
             torch.cuda.empty_cache()
     logger.info('Training done.')
     print(cfg.OUTPUT_DIR)
+from model import clip
+from model.make_model_clipreid import load_clip_to_cpu
+def encode_texts_with_clip(cfg, texts, model_name="ViT-B-16"):
+    """
+    texts: List[str]
+    return: torch.FloatTensor, shape = [N, D], L2-normalized
+    """
+    h_resolution = int((cfg.INPUT.SIZE_TRAIN[0]-16)//cfg.MODEL.STRIDE_SIZE[0] + 1)
+    w_resolution = int((cfg.INPUT.SIZE_TRAIN[1]-16)//cfg.MODEL.STRIDE_SIZE[1] + 1)
+    vision_stride_size = cfg.MODEL.STRIDE_SIZE[0]
+    model = load_clip_to_cpu(model_name, h_resolution, w_resolution, vision_stride_size)
+    model.to("cuda")
+    model.eval()
+
+    with torch.no_grad():
+        tokens = clip.tokenize(texts, truncate=True).to("cuda")
+        feats = model.encode_text(tokens).to("cuda")                  # [N, D]
+        feats = feats / feats.norm(dim=-1, keepdim=True)   # 归一化，便于相似度检索
+    
+    return feats
 
 def do_inference(cfg,
                  model,
@@ -174,8 +196,21 @@ def do_inference(cfg,
             evaluator.update((feat, pid, camid))
             img_paths.extend(img_path)
 
+    # 读取描述的json文件，生成文本特征
+    # descriptions_path = "/data/zyr/qwen/query_groups_descriptions.json"
+    # descriptions_path = "/data/zyr/qwen/market_query_groups_descriptions.json"
+
+    # descriptions_path = "/data/zyr/qwen/test_market1501.json"
+    # with open(descriptions_path, 'r') as f:
+    #     text_data = json.load(f)
+    # # descriptions = [text_data[key][0] for key in text_data]
+    # descriptions = [text_data[path.replace("/data/zyr/", "", 1)] for path in img_paths[:num_query]]
+    # # 利用clip的文本编码器提取query_text_features
+    # feats = encode_texts_with_clip(cfg, descriptions)
+    # feats_dict = {int(key): feats[i] for i, key in enumerate(text_data)}
+    # cmc, mAP, _, _, _, _, _ = evaluator.compute(feats_dict)
     cmc, mAP, _, _, _, _, _ = evaluator.compute(img_paths=img_paths)
-    # cmc, mAP, _, _, _, _, _ = evaluator.compute()
+    # cmc, mAP, _, _, _, _, _ = evaluator.compute(feats, img_paths=img_paths)
     logger.info("Validation Results ")
     logger.info("mAP: {:.1%}".format(mAP))
     for r in [1, 5, 10]:
