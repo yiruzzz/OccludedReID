@@ -139,7 +139,7 @@ class R1_mAP_eval():
             gf_paths = img_paths[self.num_query:]
             for q_idx in range(self.num_query):
                 order = indices[q_idx]
-                paths_dict[qf_paths[q_idx]] = [gf_paths[i] for i in order[:10]]
+                paths_dict[qf_paths[q_idx]] = [gf_paths[i] for i in order[:100]]
                 # 判断是否所有的true match都在前1000中
                 # q_match = matches[q_idx]
                 # all_matchs = sum(q_match)
@@ -150,7 +150,7 @@ class R1_mAP_eval():
                     # print(f'All the true matches of query {q_idx} are found in top 1000')
 
             # 保存到json文件
-            save_path = os.path.join('./result_paths', 'occ_duke_result_paths.json')
+            save_path = os.path.join('./result_paths', 'occ_duke_result_paths100.json')
             os.makedirs(os.path.dirname(save_path), exist_ok=True)
             with open(save_path, 'w') as f:
                 json.dump(paths_dict, f)

@@ -68,9 +68,9 @@ TEST:
   FEAT_NORM: 'yes'
 
 DATASETS:
-  NAMES: ('market')
-  ROOT_DIR: ('/data/zyr/datasets/holistic')
-OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market1501'
+#   NAMES: ('market')
+#   ROOT_DIR: ('/data/zyr/datasets/holistic')
+# OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market1501'
 
 #   NAMES: ('duke')
 #   ROOT_DIR: ('/data/zyr/datasets/holistic')
@@ -84,4 +84,8 @@ OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/market1501'
 #   ROOT_DIR: ('/data/zyr/datasets/holistic')
 # OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/msmt17'
 
+
+  NAMES: ('partial')
+  ROOT_DIR: ('/data/zyr/datasets/partial')
+OUTPUT_DIR: '/data/zyr/OccludedReID/logs/vit_clipreid/partial'
 # CUDA_VISIBLE_DEVICES=3 python train_clipreid.py --config_file configs/person/vit_clipreid.yml

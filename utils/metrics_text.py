@@ -3,7 +3,9 @@ import torch
 import numpy as np
 import os
 from utils.reranking import re_ranking
-
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import roc_auc_score
 
 def euclidean_distance(qf, gf):
     m = qf.shape[0]
@@ -61,8 +63,8 @@ class R1_mAP_eval():
             q_match = matches[q_idx]
             all_matchs = sum(q_match)
             matchs_100 = sum(q_match[:1000])
-            if matchs_100 != all_matchs:
-                print(f'Warning: Not all the true matches of query {q_idx} are found in top 1000, {matchs_100}/{all_matchs}, qf_path: {qf_paths[q_idx]}')
+            # if matchs_100 != all_matchs:
+            #     print(f'Warning: Not all the true matches of query {q_idx} are found in top 1000, {matchs_100}/{all_matchs}, qf_path: {qf_paths[q_idx]}')
             # else:
                 # print(f'All the true matches of query {q_idx} are found in top 1000')
 
@@ -91,8 +93,8 @@ class R1_mAP_eval():
             q_match = matches[q_idx]
             all_matchs = sum(q_match)
             matchs_100 = sum(q_match[:1000])
-            if matchs_100 != all_matchs:
-                print(f'Warning: Not all the true matches of query {q_idx} are found in top 1000, {matchs_100}/{all_matchs}, qf_path: {qf_paths[q_idx]}')
+            # if matchs_100 != all_matchs:
+            #     print(f'Warning: Not all the true matches of query {q_idx} are found in top 1000, {matchs_100}/{all_matchs}, qf_path: {qf_paths[q_idx]}')
             # else:
                 # print(f'All the true matches of query {q_idx} are found in top 1000')
 
@@ -131,6 +133,10 @@ class R1_mAP_eval():
         # neg_query_text_features = neg_query_text_features.cpu()
         # add = query_text_features + neg_query_text_features
         # query_text_features = qf[:, 768:]
+        # 计算query的文本和图像特征相似度的平均值
+        match_func(qf[:, 768:], query_text_features)
+
+
         # 将图像特征与文本特征拼接
         qf_text = torch.cat([qf, query_text_features], dim=1)  # 拼接图像和文本特征 (num_query, D_img + D_text)
         # qf_text2 = torch.cat([qf, neg_query_text_features], dim=1)  # 拼接图像和文本特征 (num_query, D_img + D_text)
@@ -185,6 +191,81 @@ class R1_mAP_eval():
         self.path1(indices, matches)
         return cmc, mAP, distmat, self.pids, self.camids, qf, gf
 
+
+def match_func(img_feats, txt_feats):
+    N = img_feats.shape[0]
+
+    # ==============================
+    # 🧮 Step 2. 相似度计算
+    # ==============================
+    # 相似度矩阵：图像 x 文本
+    sim_matrix = img_feats @ txt_feats.T   # shape: [N, N]
+
+    # 对角线是正样本
+    pos_sims = sim_matrix.diag().cpu().numpy()
+
+    # 负样本,使用非对角线均值
+    neg_idx = torch.arange(N).unsqueeze(1).expand(N, N) != torch.arange(N).unsqueeze(0).expand(N, N)
+    neg_sims = sim_matrix[neg_idx].view(N, -1).mean(dim=1)
+    # rand_idx = torch.randint(0, N, (N,))
+    # neg_sims = sim_matrix[torch.arange(N), neg_idx].cpu().numpy()
+
+    # ==============================
+    # 📊 Step 3. 分布与指标
+    # ==============================
+    print(f"正样本平均相似度: {pos_sims.mean():.4f}")
+    print(f"负样本平均相似度: {neg_sims.mean():.4f}")
+    print(f"相似度差距: {(pos_sims.mean() - neg_sims.mean()):.4f}")
+
+    labels = np.concatenate([np.ones_like(pos_sims), np.zeros_like(neg_sims)])
+    scores = np.concatenate([pos_sims, neg_sims])
+    auc = roc_auc_score(labels, scores)
+    print(f"AUC: {auc:.4f}")
+
+    # 可视化分布
+    plt.figure(figsize=(8,5))
+    sns.kdeplot(pos_sims, label='Positive (matched)', shade=True)
+    sns.kdeplot(neg_sims, label='Negative (mismatched)', shade=True)
+    plt.xlabel("Cosine Similarity")
+    plt.ylabel("Density")
+    plt.title("Distribution of Image-Text Similarities")
+    plt.legend()
+    plt.show()
+    # save
+    plt.savefig("similarity_distribution.png")
+
+    # ==============================
+    # 🔥 Step 4. 相似度矩阵热力图
+    # ==============================
+    plt.figure(figsize=(6,5))
+    sns.heatmap(sim_matrix.cpu().numpy(), cmap="coolwarm", cbar=True)
+    plt.title("Image-Text Similarity Matrix (CLIP space)")
+    plt.xlabel("Text Index")
+    plt.ylabel("Image Index")
+    plt.show()
+    plt.savefig("similarity_matrix.png")
+
+    # ==============================
+    # 📈 Step 5. Recall@K 指标
+    # ==============================
+    def recall_at_k(sim_matrix, k=1, direction='image_to_text'):
+        """
+        direction:
+            - 'image_to_text': 每张图找最相似的文本
+            - 'text_to_image': 每段文本找最相似的图
+        """
+        if direction == 'text_to_image':
+            sim_matrix = sim_matrix.T
+
+        topk = sim_matrix.topk(k, dim=1).indices
+        correct = torch.arange(sim_matrix.size(0)).unsqueeze(1)
+        recall = (topk == correct).any(dim=1).float().mean().item()
+        return recall
+
+    for k in [1, 5, 10]:
+        r_img2txt = recall_at_k(sim_matrix, k, 'image_to_text')
+        r_txt2img = recall_at_k(sim_matrix, k, 'text_to_image')
+        print(f"Recall@{k} (Image→Text): {r_img2txt*100:.2f}% | (Text→Image): {r_txt2img*100:.2f}%")
 
 
 def eval_func(distmat, q_pids, g_pids, q_camids, g_camids, max_rank=50):
